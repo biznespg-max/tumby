@@ -1,4 +1,4 @@
-"""Дорисовує ручки Bravo Beam FX-111 (інокс, 192) на фасади тумби у візуалізаціях Gemini."""
+"""Дорисовує ручки Bravo Beak FX-037 (інокс, 192) на фасади тумби у візуалізаціях Gemini."""
 from PIL import Image, ImageDraw, ImageFilter
 
 
