@@ -48,7 +48,7 @@ rect(fx(0), fy(vb + 700), 600 * S, 700 * S, fill=COL)
 for (fb, fh) in ((vb + 1, 398), (vb + 1 + 398 + 3, 297)):
     rect(fx(2), fy(fb + fh), 596 * S, fh * S, fill=COL, stroke="#3b3027")
     rect(fx(2 + 60), fy(fb + fh - 60), (596 - 120) * S, (fh - 120) * S, fill="none", stroke="#5a4a3d", sw=0.8)
-text(fx(300), fy(vb) + 14, "тумба 600 × 700 × 500", 10)
+text(fx(300), fy(vb) + 14, "тумба 600 × 700 × 492", 10)
 # машинка
 rect(fx(610), fy(850), 600 * S, 850 * S, fill="#f4f4f4")
 el.append(f'<circle cx="{fx(910):.1f}" cy="{fy(450):.1f}" r="{200 * S:.1f}" fill="none" stroke="#999"/>')
