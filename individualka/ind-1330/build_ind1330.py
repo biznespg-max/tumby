@@ -32,9 +32,10 @@ SHEETS = {
     "corpus": {"title": "Корпуса — МДФ 16 мм под покраску",
                "name": "МДФ-плита шліфована вологостійка Коростень 2800х2070х16 мм (код 55816) — фарбування NCS S 5010-Y50R мат, 2 сторони + торці",
                "length": 2800, "width": 2070, "thickness": 16},
-    "box": {"title": "Короба ящиков — ДСП",
-            "name": "ДСП лам. Kronospan 8100 SM Білий Перл 2800х2070х18 мм, звичайне (код ВіЯр 27333)",
-            "length": 2800, "width": 2070, "thickness": 18},
+    # 04.12.2026: короба в тон фасадам — Kronospan 5981 «Кашемір» 16 мм (NCS S 2005-Y60R), майже за ціною білого
+    "box": {"title": "Короба ящиков — ДСП Кашемир 16",
+            "name": "ДСП лам. Kronospan 5981 BS Кашемір 2800х2070х16 мм (код ВіЯр 156363)",
+            "length": 2800, "width": 2070, "thickness": 16},
 }
 
 # ------------------------------------------------------------------ столешница и умывальник BOAT
@@ -58,6 +59,11 @@ c = config.product_config("m3", "adamant-quanto", 60, {
     "drawer_len": 350, "runner_nl": 350, "runner_min_depth": 368,
     "runner_name": "Направляючі прихованого монтажу Häfele Matrix Runner UM A30, повний висув, з доводчиком і кліпсами 3D, 30 кг, NL=350 мм (арт. Häfele 433.03.283 — звірити)",
     "rear_bottom_rail_lift": PIPE_TOP_OVER_BOTTOM + 20,
+    "t_box": 16,
+    "bands": {
+        "B2": {"name": "Крайка ABS REHAU 79098 Кашемір (під Kronospan 5981 BS) 22x0,8 мм, верхні торці — код ВіЯр уточнити", "thickness": 0.8, "width": 22},
+        "B08": {"name": "Крайка ABS REHAU 79098 Кашемір 22x0,4 мм, приховані торці — код ВіЯр уточнити", "thickness": 0.4, "width": 22},
+    },
 })
 c.update({"width": VW, "depth": VD, "drain_from_front": drain_from_front})
 v_parts, v_facades, v_geo = model.build(c)
@@ -175,7 +181,7 @@ box = [p for p in parts if p.material != "corpus"]
 (OUT / "IND-1330-korpusy.project").write_text(
     giblab.to_xml("IND-1330 корпуси (МДФ 16, NCS S 5010-Y50R мат, 2 сторони)", korp, SHEETS, {}), encoding="utf-8")
 (OUT / "IND-1330-koroba.project").write_text(
-    giblab.to_xml("IND-1330 короба шухляд (ДСП 8100 звичайне)", box, SHEETS, c["bands"]), encoding="utf-8")
+    giblab.to_xml("IND-1330 короба шухляд (ДСП 5981 Кашемір 16)", box, SHEETS, c["bands"]), encoding="utf-8")
 (OUT / "cutlist.csv").write_text(outputs.cutlist_csv(parts, c["bands"]), encoding="utf-8-sig")
 area, band_len, holes, mf = outputs.totals(parts, c["bands"])
 
@@ -240,7 +246,7 @@ for key, sh in SHEETS.items():
     for p in mp:
         a(f"| {p.code} | {p.name} | {p.group} | {n(p.l)} × {n(p.w)} × {n(p.t)} | {p.count} |")
     a(f"\nПлощадь: **{sum(p.l * p.w * p.count for p in mp) / 1e6:.2f} м²**.\n")
-a("Корпуса МДФ — без кромки (крашеные по кругу). Короба ящиков — кромка по серии (0,8 мм сверху, 0,4 мм скрытые), клей стандарт.")
+a("Корпуса МДФ — без кромки (крашеные по кругу). Короба ящиков — ДСП Kronospan 5981 «Кашемір» 16 мм в тон фасадам, кромка REHAU 79098 Кашемір (0,8 мм сверху, 0,4 мм скрытые), клей стандарт.")
 a(f"Отверстий: **{holes}**, минификсов **{mf}**.\n")
 
 a("## Фурнитура\n")
@@ -310,8 +316,8 @@ def order_pdf(path):
                  [18, 62, 50, 38, 12]))
     E.append(Paragraph(f"Площа деталей: {sum(p.l * p.w for p in korp) / 1e6:.2f} м².", S))
     E.append(Paragraph("2. Короба шухляд — проєкт «IND-1330-koroba.project»", H2))
-    E.append(Paragraph("ДСП Kronospan 8100 SM Білий перламутровий 18 мм, звичайне (код 27333). Кромка REHAU 77039 Білий платиновий "
-                       "0,8 мм (12183) по верхніх торцях, 0,4 мм (93203) приховані; клей стандарт. Дно верхньої шухляди V4 — "
+    E.append(Paragraph("ДСП Kronospan 5981 BS Кашемір 16 мм (код 156363) — у тон фасадам. Кромка REHAU 79098 Кашемір "
+                       "0,8 мм по верхніх торцях, 0,4 мм приховані (коди ВіЯр підібрати); клей стандарт. Дно верхньої шухляди V4 — "
                        "П-подібний виріз під сифон з півколом R80 (виріз за шаблоном).", P))
     E.append(tbl([["Код", "Деталь", "Шухляда", "Розмір, мм", "Шт"]] +
                  [[p.code, p.name, p.group.replace("Тумба: ", ""), f"{n(p.l)} × {n(p.w)} × {n(p.t)}", p.count] for p in box],

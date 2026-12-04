@@ -22,7 +22,7 @@ FLOOR = 888 - CT_T - H                                                   # 170 â
 c = config.product_config("m3", "adamant-quanto", 60, {
     "height": H, "facade_t": FT, "facade_bottom_h": 398, "facade_top_gap": 1, "facade_mid_gap": 3, "facade_bottom_gap": 1,
     "drawer_bottom_box_h": 250, "drawer_top_box_h": 130, "drawer_len": 350, "runner_nl": 350, "runner_min_depth": 368,
-    "rear_bottom_rail_lift": 254})
+    "rear_bottom_rail_lift": 254, "t_box": 16})
 c.update({"width": W, "depth": D, "drain_from_front": D - (BOWL_BACK + BOWL_D / 2) - (CT_D - D - FT - 8) * 0})
 parts, facades, geo = model.build(c)
 units = geo["units"]
