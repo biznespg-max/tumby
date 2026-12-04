@@ -198,7 +198,7 @@ a(f"- Тумба вплотную к стене, корпус {VD} + фасад 
 
 a("## 1. Тумба подвесная 600 × 700, глубина 492 с фасадом\n")
 a(f"Корпус **{VW} × {VH} × {VD}** + накладные фасады {FT} = глубина {VD + FT}. Задняя стенка открыта под трубы. "
-  f"Ящики — Häfele Matrix Runner UM A30 NL=400, полное выдвижение, доводчик.\n")
+  f"Ящики — Häfele Matrix Runner UM A30 NL={c["runner_nl"]}, полное выдвижение, доводчик.\n")
 a(f"- Фасады: верхний **{n(v_facades[0]['w'])} × {n(v_facades[0]['h'])}**, нижний **{n(v_facades[1]['w'])} × {n(v_facades[1]['h'])}** (как на эскизе 300 / 400).")
 a(f"- Верхний ящик: короб {c['drawer_top_box_h']} мм ({n(top_box_bottom)}…{n(top_box_top)} от низа), чаша BOAT опускается на {BOWL_H} мм — низ чаши на {bowl_bottom}, "
   f"зазор **{n(bowl_bottom - top_box_top)} мм**. Полукруглый вырез под сифон сзади (ограничитель Mesan 160 × 245), слив в {n(drain_from_front)} мм от переда корпуса — внутри выреза.")
@@ -270,3 +270,74 @@ print(f"деталей {sum(p.count for p in parts)}, {area:.2f} м2, отвер
 print("фасады", [(f['code'], f['w'], f['h']) for f in facades])
 print("ниши: пенал", round(p_niche, 1), "п3", round(a_niche, 1), "п4", B_LOW, round(b_rest, 1))
 print("слив от переда", drain_from_front, "верх короб", top_box_bottom, top_box_top, "низ чаши", bowl_bottom, "чаша спереди", bowl_front_from_carcass)
+
+
+# ------------------------------------------------------------------ PDF для менеджера ВіЯр (без цін)
+def order_pdf(path):
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.units import mm
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    from reportlab.platypus import Image as RLImage, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+    fd = "/usr/share/fonts/truetype/dejavu/"
+    pdfmetrics.registerFont(TTFont("DV", fd + "DejaVuSans.ttf"))
+    pdfmetrics.registerFont(TTFont("DVB", fd + "DejaVuSans-Bold.ttf"))
+    H1 = ParagraphStyle("h1", fontName="DVB", fontSize=15, leading=19, spaceAfter=6)
+    H2 = ParagraphStyle("h2", fontName="DVB", fontSize=11.5, leading=15, spaceBefore=8, spaceAfter=4)
+    P = ParagraphStyle("p", fontName="DV", fontSize=9.5, leading=13)
+    S = ParagraphStyle("s", fontName="DV", fontSize=8.5, leading=11)
+
+    def tbl(rows, widths):
+        t = Table([[Paragraph(str(x), S) for x in r] for r in rows], colWidths=[w * mm for w in widths], repeatRows=1)
+        t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.4, colors.grey), ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#eee6dc")),
+                               ("VALIGN", (0, 0), (-1, -1), "TOP")]))
+        return t
+
+    kod = lambda p: p.code  # noqa: E731
+    E = []
+    E.append(Paragraph("Замовлення ВіЯр — IND-1330: тумба 600, пенал відкритий, 2 полупенали", H1))
+    E.append(Paragraph("Viterra, Вінниця. Колір усього комплекту — <b>NCS S 5010-Y50R, матовий</b>, "
+                       "фарбування з двох сторін і по торцях (ванна кімната). <b>Свердління не замовляємо</b> — свердлимо самі; "
+                       "отвори є у файлах проєктів лише для нас.", P))
+    E.append(Paragraph("1. Корпуси — проєкт «IND-1330-korpusy.project»", H2))
+    E.append(Paragraph("МДФ шліфований вологостійкий Коростень 16 мм (код 55816) → фарбування NCS S 5010-Y50R мат, 2 сторони + торці. "
+                       "Кромки немає. Без внутрішнього фрезерування.", P))
+    E.append(tbl([["Код", "Деталь", "Виріб", "Розмір, мм", "Шт"]] +
+                 [[p.code, p.name, p.group.replace("Тумба: Корпус", "Тумба"), f"{n(p.l)} × {n(p.w)} × {n(p.t)}", p.count] for p in korp],
+                 [18, 62, 50, 38, 12]))
+    E.append(Paragraph(f"Площа деталей: {sum(p.l * p.w for p in korp) / 1e6:.2f} м².", S))
+    E.append(Paragraph("2. Короба шухляд — проєкт «IND-1330-koroba.project»", H2))
+    E.append(Paragraph("ДСП Kronospan 8100 SM Білий перламутровий 18 мм, звичайне (код 27333). Кромка REHAU 77039 Білий платиновий "
+                       "0,8 мм (12183) по верхніх торцях, 0,4 мм (93203) приховані; клей стандарт. Дно верхньої шухляди V4 — "
+                       "П-подібний виріз під сифон з півколом R80 (виріз за шаблоном).", P))
+    E.append(tbl([["Код", "Деталь", "Шухляда", "Розмір, мм", "Шт"]] +
+                 [[p.code, p.name, p.group.replace("Тумба: ", ""), f"{n(p.l)} × {n(p.w)} × {n(p.t)}", p.count] for p in box],
+                 [18, 62, 50, 38, 12]))
+    E.append(Paragraph("3. Фасади ViyarFronts", H2))
+    E.append(Paragraph("Фрезерування <b>«Сімпл» (№ 73)</b>, МДФ <b>16 мм</b>, торці R2, фарбування NCS S 5010-Y50R <b>мат</b>, "
+                       "<b>2 сторони</b>. Свердління під ручки/петлі — НЕ потрібне (робимо самі).", P))
+    E.append(tbl([["Код", "Фасад", "Ш × В, мм", "Шт"]] + [[f["code"], f["name"], f"{n(f['w'])} × {n(f['h'])}", f["n"]] for f in facades],
+                 [18, 100, 40, 12]))
+    E.append(Paragraph("4. Фурнітура (якщо є у ВіЯр — додати до замовлення)", H2))
+    E.append(tbl([["Позиція", "К-сть"],
+                  ["Häfele Matrix Runner UM A30, повний висув, доводчик, кліпси 3D, NL=350 мм (арт. Häfele 433.03.283 — звірити)", "2 компл."],
+                  ["Обмежувач сифона Mesan W160 L245 (ВіЯр 228527)", "1"],
+                  ["Петля Blum CLIP top 110° БЕЗ пружини (під Tip-on), накладна + монтажна планка", "4"],
+                  ["Blum TIP-ON (штовхач з магнітом) + планка", "2"],
+                  ["Мініфікс 15 мм (ексцентрик + шток)", f"{mf + 6}"]], [150, 20]))
+    E.append(Paragraph("Ручки Bravo Beak FX-037-192-24 (інокс) — купуємо окремо, не у ВіЯр.", S))
+    E.append(PageBreak())
+    E.append(Paragraph("Креслення", H1))
+    for img, h in (("chertezh.png", 120), ("chertezh_tumba.png", 140)):
+        if (OUT / img).exists():
+            E.append(RLImage(str(OUT / img), width=180 * mm, height=h * mm, kind="proportional"))
+            E.append(Spacer(1, 6))
+    SimpleDocTemplate(str(path), pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm, topMargin=12 * mm, bottomMargin=12 * mm,
+                      title="Замовлення ВіЯр — IND-1330").build(E)
+
+
+order_pdf(OUT / "Zamovlennya-VIYAR-IND-1330.pdf")
+print("pdf ok")
