@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="917" height="774" viewBox="0 0 917 774" font-family="Arial" font-size="11">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="40" font-size="13" font-weight="bold">Вид спереду</text>
+<text x="40" y="56" fill="#666">N4C-Q100П — Тумба підлогова N4 1000 з кошиком праворуч — фасад Коста 19 — під Adamant Quanto 100</text>
+<rect x="40" y="133.0" width="445.5" height="324.0" fill="#f4f4f4" stroke="#999"/>
+<rect x="322.825" y="169.0" width="7.2" height="280.8" fill="none" stroke="#c00" stroke-dasharray="3 2"/>
+<rect x="40.9" y="133.9" width="284.85" height="160.65" fill="#e8eef5" fill-opacity="0.85" stroke="#333"/>
+<text x="183.32500000000002" y="218.22500000000002" text-anchor="middle">F1 633×357</text>
+<rect x="40.9" y="295.9" width="284.85" height="160.65" fill="#e8eef5" fill-opacity="0.85" stroke="#333"/>
+<text x="183.32500000000002" y="380.22499999999997" text-anchor="middle">F2 633×357</text>
+<rect x="327.1" y="133.9" width="157.5" height="322.65000000000003" fill="#e8eef5" fill-opacity="0.85" stroke="#333"/>
+<text x="405.85" y="299.225" text-anchor="middle">F3 350×717</text>
+<rect x="37.75" y="70.0" width="450.0" height="63.0" fill="none" stroke="#1E90FF" stroke-dasharray="4 3"/>
+<text x="262.75" y="105.5" text-anchor="middle" fill="#1E90FF">Adamant Quanto 100</text>
+<line x1="262.75" y1="133.0" x2="262.75" y2="250.0" stroke="#1E90FF" stroke-dasharray="4 3"/>
+<text x="262.75" y="473.0" text-anchor="middle">990</text>
+<text x="34" y="295.0" text-anchor="end">720</text>
+<text x="545.5" y="40" font-size="13" font-weight="bold">Розріз по секції ящиків (перед ліворуч)</text>
+<rect x="545.5" y="133.0" width="191.70000000000002" height="324.0" fill="none" stroke="#333"/>
+<rect x="545.5" y="449.8" width="191.70000000000002" height="7.2" fill="#ccc"/>
+<rect x="545.5" y="133.0" width="7.2" height="36.0" fill="#ccc"/>
+<rect x="730.0" y="133.0" width="7.2" height="54.0" fill="#ccc"/>
+<rect x="730.0" y="382.3" width="7.2" height="45.0" fill="#ccc"/>
+<rect x="545.5" y="335.95000000000005" width="157.5" height="112.5" fill="#fff6e0" stroke="#b07a00"/>
+<rect x="545.5" y="204.55" width="157.5" height="81.0" fill="#fff6e0" stroke="#b07a00"/>
+<line x1="617.95" y1="103.0" x2="617.95" y2="250.0" stroke="#1E90FF" stroke-dasharray="4 3"/>
+<text x="621.95" y="115.0" fill="#1E90FF">слив 161</text>
+<text x="641.35" y="473.0" text-anchor="middle">426 (+19 фасад)</text>
+<text x="40" y="509.0" font-size="13" font-weight="bold">Верхній ящик, вид зверху (зміщений виріз під сифон)</text>
+<rect x="40" y="517.0" width="269.77500000000003" height="157.5" fill="#fff6e0" stroke="#b07a00"/>
+<path d="M195.475,666.4 V589.9 A36.0,36.0 0 0 1 267.475,589.9 V666.4" fill="white" stroke="#b07a00"/>
+<rect x="195.475" y="666.4" width="72.0" height="8.1" fill="white"/>
+<circle cx="252.625" cy="589.45" r="9.0" fill="none" stroke="#1E90FF"/>
+<text x="315.77500000000003" y="529.0">← перед</text>
+<text x="174.88750000000002" y="690.5" text-anchor="middle">599.5 × 350; задня стінка 328 + 160 + 76</text>
+</svg>

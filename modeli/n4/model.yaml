@@ -139,7 +139,44 @@ izdeliya:
       facade_bottom_h: 357
       drawer_bottom_box_h: 250
       drawer_top_box_h: 180
-
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N4C
+      article_suffix: "П"
+      title: "Тумба підлогова N4 1000 з кошиком праворуч — фасад Коста 19 — під {brand} {series} {size}"
+      basket: {side: R, facade_w: 350}
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Коста», 19 мм, торець R2 (лише R2), мат; мін. фасад 140×260"
+      facade_color: "колір — уточнити (корпус і фасади)"
+      facade_panel_h: 0
+      f0_structural: false
+      mid_rail: null
+      front_rail_h: 80
+      facade_top_gap: 2
+      facade_bottom_gap: 1
+      facade_bottom_h: 357
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N4C
+      article_suffix: "Л"
+      title: "Тумба підлогова N4 1000 з кошиком ліворуч — фасад Коста 19 — під {brand} {series} {size}"
+      basket: {side: L, facade_w: 350}
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Коста», 19 мм, торець R2 (лише R2), мат; мін. фасад 140×260"
+      facade_color: "колір — уточнити (корпус і фасади)"
+      facade_panel_h: 0
+      f0_structural: false
+      mid_rail: null
+      front_rail_h: 80
+      facade_top_gap: 2
+      facade_bottom_gap: 1
+      facade_bottom_h: 357
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
 width_from_sink: -10
 depth_from_sink: -2
 height: 720

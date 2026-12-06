@@ -65,6 +65,23 @@ izdeliya:
       facade_bottom_h: 357
       drawer_bottom_box_h: 250
       drawer_top_box_h: 180     # під чашею Cers (найглибша)
+  - umyvalnik: adamant-quanto
+    sizes: [60, 70, 80, 90]
+    override:
+      code: N2C
+      title: "Тумба підлогова N2 {size}0 (2 ящики) — фасад Коста 19 — під {brand} {series} {size}"
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Коста», 19 мм, торець R2 (лише R2), мат; мін. фасад 140×260"
+      facade_color: "колір — уточнити (корпус і фасади)"
+      facade_panel_h: 0
+      f0_structural: false
+      mid_rail: null
+      front_rail_h: 80
+      facade_top_gap: 2
+      facade_bottom_gap: 1
+      facade_bottom_h: 357
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180     # під чашею Cers (найглибша)
 name: "Модель 1"
 title: "Тумба напольная Модель 1 {size} под {brand} {series} {size}"
 

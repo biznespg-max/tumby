@@ -85,7 +85,26 @@ izdeliya:
       facade_t: 19
       facade_style: "фарбований МДФ ViyarFronts, фрезерування «Лофт», 19 мм, торець R2 (лише R2), мат; мін. фасад 140×260"
       facade_color: "колір — уточнити (корпус і фасади)"
-
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N3C
+      article_suffix: "П"
+      title: "Тумба підвісна N3 1000 з кошиком праворуч — фасад Коста 19 — під {brand} {series} {size}"
+      basket: {side: R, facade_w: 350}
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Коста», 19 мм, торець R2 (лише R2), мат; мін. фасад 140×260"
+      facade_color: "колір — уточнити (корпус і фасади)"
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N3C
+      article_suffix: "Л"
+      title: "Тумба підвісна N3 1000 з кошиком ліворуч — фасад Коста 19 — під {brand} {series} {size}"
+      basket: {side: L, facade_w: 350}
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Коста», 19 мм, торець R2 (лише R2), мат; мін. фасад 140×260"
+      facade_color: "колір — уточнити (корпус і фасади)"
 width_from_sink: -10
 depth_from_sink: -2
 height: 600
