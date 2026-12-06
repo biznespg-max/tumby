@@ -46,6 +46,16 @@ def product_config(model_key, sink_key, size, override=None):
     c["width"] = sz["width"] + m["width_from_sink"]
     # накладные фасады стоят перед корпусом, вкладные - внутри, вровень с торцами боковин
     c["depth"] = s["depth"] + m["depth_from_sink"] - (0 if m.get("facade_inset") else m["facade_t"])
+    # Правило власника (06.12.2026): умивальник звисає над фасадом ≈10 мм. Але корпус не мілкіший, ніж треба
+    # направляючим NL (від фасаду до задніх царг >= NL + 3 і >= runner_min_depth) — тоді звис трохи менший.
+    if m.get("runner_nl"):
+        f0 = m["facade_t"] if m.get("facade_inset") else 0
+        t = m["t"]
+        need = m["runner_nl"] + 3 + t + f0
+        if m.get("runner_min_depth"):
+            need = max(need, m["runner_min_depth"] + f0 + (0 if m.get("rear_bottom_rail_lift") else t))
+        c["depth"] = max(c["depth"], need)
+    c["overhang_front"] = s["depth"] - c["depth"] - (0 if m.get("facade_inset") else m["facade_t"])
     # центр слива от переднего края корпуса (задний край корпуса = задний край умывальника)
     c["drain_from_front"] = c["depth"] - s["drain_from_back"]
     return c

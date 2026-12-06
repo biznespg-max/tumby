@@ -1,35 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="677" height="855" viewBox="0 0 677 855" font-family="Arial" font-size="11">
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="855" viewBox="0 0 672 855" font-family="Arial" font-size="11">
 <rect width="100%" height="100%" fill="white"/>
 <text x="40" y="40" font-size="13" font-weight="bold">Вид спереди</text>
-<rect x="40" y="140.0" width="295.0" height="360.0" fill="#f4f4f4" stroke="#999"/>
-<rect x="50.0" y="141.0" width="275.0" height="178.5" fill="#e8eef5" stroke="#333"/>
-<text x="187.5" y="234.25" text-anchor="middle">F1 550×357</text>
-<rect x="50.0" y="321.0" width="275.0" height="178.5" fill="#e8eef5" stroke="#333"/>
-<text x="187.5" y="414.25" text-anchor="middle">F2 550×357</text>
-<rect x="37.5" y="70.0" width="300.0" height="70.0" fill="none" stroke="#1E90FF" stroke-dasharray="4 3"/>
-<text x="187.5" y="109.0" text-anchor="middle" fill="#1E90FF">Adamant Quanto 60 (600×447×140)</text>
+<rect x="40" y="140.0" width="292.5" height="360.0" fill="#f4f4f4" stroke="#999"/>
+<rect x="50.0" y="141.0" width="272.5" height="178.5" fill="#e8eef5" stroke="#333"/>
+<text x="186.25" y="234.25" text-anchor="middle">F1 545×357</text>
+<rect x="50.0" y="321.0" width="272.5" height="178.5" fill="#e8eef5" stroke="#333"/>
+<text x="186.25" y="414.25" text-anchor="middle">F2 545×357</text>
+<rect x="36.25" y="70.0" width="300.0" height="70.0" fill="none" stroke="#1E90FF" stroke-dasharray="4 3"/>
+<text x="186.25" y="109.0" text-anchor="middle" fill="#1E90FF">Adamant Quanto 60 (600×447×140)</text>
 <text x="40" y="58" fill="#666">EN11-Q60 — Тумба підлогова Ексклюзив 600 на ніжках — Морський 4670 — під Adamant Quanto 60</text>
-<text x="187.5" y="516.0" text-anchor="middle">590</text>
+<text x="186.25" y="516.0" text-anchor="middle">585</text>
 <text x="34" y="320.0" text-anchor="end">720</text>
-<text x="395.0" y="40" font-size="13" font-weight="bold">Разрез сбоку (перед слева)</text>
-<rect x="395.0" y="140.0" width="222.0" height="360.0" fill="none" stroke="#333"/>
-<rect x="404.0" y="491.0" width="213.0" height="9.0" fill="#ccc"/>
-<rect x="404.0" y="140.0" width="9.0" height="40.0" fill="#ccc"/>
-<rect x="608.0" y="140.0" width="9.0" height="60.0" fill="#ccc"/>
-<rect x="608.0" y="441.0" width="9.0" height="50.0" fill="#ccc"/>
-<rect x="404.0" y="364.5" width="200.0" height="125.0" fill="#fff6e0" stroke="#b07a00"/>
-<rect x="404.0" y="219.5" width="200.0" height="90.0" fill="#fff6e0" stroke="#b07a00"/>
-<rect x="395.0" y="141.0" width="9.0" height="178.5" fill="#e8eef5" stroke="#333"/>
-<rect x="395.0" y="321.0" width="9.0" height="178.5" fill="#e8eef5" stroke="#333"/>
-<line x1="484.5" y1="110.0" x2="484.5" y2="270.0" stroke="#1E90FF" stroke-dasharray="4 3"/>
-<text x="488.5" y="122.0" fill="#1E90FF">слив 179</text>
-<text x="506.0" y="516.0" text-anchor="middle">444</text>
+<text x="392.5" y="40" font-size="13" font-weight="bold">Разрез сбоку (перед слева)</text>
+<rect x="392.5" y="140.0" width="219.5" height="360.0" fill="none" stroke="#333"/>
+<rect x="401.5" y="491.0" width="210.5" height="9.0" fill="#ccc"/>
+<rect x="401.5" y="140.0" width="9.0" height="40.0" fill="#ccc"/>
+<rect x="603.0" y="140.0" width="9.0" height="60.0" fill="#ccc"/>
+<rect x="603.0" y="441.0" width="9.0" height="50.0" fill="#ccc"/>
+<rect x="401.5" y="364.5" width="200.0" height="125.0" fill="#fff6e0" stroke="#b07a00"/>
+<rect x="401.5" y="219.5" width="200.0" height="90.0" fill="#fff6e0" stroke="#b07a00"/>
+<rect x="392.5" y="141.0" width="9.0" height="178.5" fill="#e8eef5" stroke="#333"/>
+<rect x="392.5" y="321.0" width="9.0" height="178.5" fill="#e8eef5" stroke="#333"/>
+<line x1="479.5" y1="110.0" x2="479.5" y2="270.0" stroke="#1E90FF" stroke-dasharray="4 3"/>
+<text x="483.5" y="122.0" fill="#1E90FF">слив 174</text>
+<text x="502.25" y="516.0" text-anchor="middle">439</text>
 <text x="40" y="552.0" font-size="13" font-weight="bold">Верхний ящик, вид сверху (вырез под сифон)</text>
-<rect x="40" y="560.0" width="270.5" height="200.0" fill="#fff6e0" stroke="#b07a00"/>
-<path d="M135.25,751.0 V666.0 A40.0,40.0 0 0 1 215.25,666.0 V751.0" fill="white" stroke="#b07a00"/>
-<circle cx="175.25" cy="649.5" r="17.5" fill="none" stroke="#1E90FF"/>
-<text x="175.25" y="750.0" text-anchor="middle">вырез 160</text>
-<text x="316.5" y="572.0">← перед (фасад)</text>
-<text x="316.5" y="760.0">← зад</text>
-<text x="175.25" y="776.0" text-anchor="middle">541 × 400</text>
+<rect x="40" y="560.0" width="268.0" height="200.0" fill="#fff6e0" stroke="#b07a00"/>
+<path d="M134.0,751.0 V666.0 A40.0,40.0 0 0 1 214.0,666.0 V751.0" fill="white" stroke="#b07a00"/>
+<circle cx="174.0" cy="647.0" r="17.5" fill="none" stroke="#1E90FF"/>
+<text x="174.0" y="750.0" text-anchor="middle">вырез 160</text>
+<text x="314.0" y="572.0">← перед (фасад)</text>
+<text x="314.0" y="760.0">← зад</text>
+<text x="174.0" y="776.0" text-anchor="middle">536 × 400</text>
 </svg>

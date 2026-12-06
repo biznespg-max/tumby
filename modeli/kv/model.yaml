@@ -7,8 +7,8 @@ izdeliya:
   - umyvalnik: adamant-slit
     sizes: [80]
 
-width_from_sink: -10
-depth_from_sink: -5          # 450 - 5 - 22 = 423 корпус, з фасадом 445
+width_from_sink: -15      # правило власника 06.12.2026: умивальник звисає з боків ≈5 мм+ (Cers 595 -> по 5, Quanto/Flat 600 -> по 7,5)
+depth_from_sink: -10      # правило власника 06.12.2026: умивальник звисає над фасадом ≈10 мм (тумба з фасадом = умивальник - 10)
 height: 400
 floor: false
 single_drawer: true

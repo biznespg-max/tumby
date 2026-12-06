@@ -86,6 +86,8 @@ def test_fits_sink_and_runners(prod):
     parts, facades, geo = model.build(c)
     assert c["depth"] + (0 if c.get("facade_inset") else c["facade_t"]) <= sk["depth"], "тумба глубже умывальника"
     assert c["width"] <= sk["width"], "тумба шире умывальника"
+    assert 5 <= (sk["width"] - c["width"]) / 2 <= 10, "з боків умивальник має звисати ≈5 мм+ (правило 06.12.2026)"
+    assert 3 <= c["overhang_front"] <= 13, f"звис умивальника над фасадом {c['overhang_front']} мм (правило ≈10)"
     max_w = c["runner_max_width"] if not c.get("runner_two_l_rule", True) else min(c["runner_max_width"], 2 * c["runner_nl"])
     assert c["width"] <= max_w, "направляющие не для такой ширины"
     inner_depth = c["depth"] - c["t"] - geo["front_offset"]   # от фасада до задних царг
@@ -179,7 +181,7 @@ def test_basket(prod):
     c = _cfg(prod)
     parts, facades, geo = model.build(c)
     sk = c["sink"]
-    assert c["depth"] + c["facade_t"] == 445, "глибина з фасадом не 445"
+    assert 3 <= c["overhang_front"] <= 13, f"звис умивальника над фасадом {c['overhang_front']} мм (правило ≈10)"
     assert c["depth"] - c["t"] >= c["runner_nl"] + 3, "напрямна не вміщається"
     top_box_top = geo["top_drawer_box_bottom"] + c["drawer_top_box_h"]
     sinks = [(sk["height"], c["depth"] - c["drain_from_front"])]
