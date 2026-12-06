@@ -159,13 +159,13 @@ def _mirror(part, holes):
     return out
 
 
-def apply_minifix(c, parts, geo, fixed_face=()):
+def apply_minifix(c, parts, geo, fixed_face=(), units=None):
     """Переводит стыки на минификсы. Возвращает (новые детали, узлы с экземплярами).
 
     fixed_face - коды деталей, которые нельзя разворачивать лицом внутрь (односторонний декор).
     """
     by_code = {p.code: p for p in parts}
-    units = placements(c, geo)
+    units = units if units is not None else placements(c, geo)
     new_holes = {}                       # (узел, № экземпляра) -> список отверстий в системе экземпляра
 
     for uname, unit in units.items():

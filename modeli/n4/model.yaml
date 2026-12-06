@@ -1,0 +1,198 @@
+# N4 — нова лінійка (06.12.2026): тумба 1000 підлогова з бічним відкидним кошиком, корпус 720 + ніжки 100.
+# Гладкий (G): лицьова царга-фасад 100 на всю ширину (з'єднувальна, як N2G), середня царга лише в секції ящиків.
+# Коррадо / Кутки / Лофт: без царги, внутрішня передня царга K3, ящики 357 + 357, кошик на всю висоту.
+code: N4
+title: "Тумба підлогова N4 {size}"
+compatible: [adamant-flat]
+izdeliya:
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N4G
+      article_suffix: "П"
+      title: "Тумба підлогова N4 1000 (царга 100) з кошиком праворуч — фасад гладкий 16 — під {brand} {series} {size}"
+      basket: {side: R, facade_w: 350}
+      facade_t: 16
+      facade_style: "фарбований МДФ ViyarFronts без фрезерування, 16 мм, торець R2, мат"
+      facade_color: "графіт — RAL 7024 «графітовий сірий» (уточнити у власника), корпус і фасади"
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N4G
+      article_suffix: "Л"
+      title: "Тумба підлогова N4 1000 (царга 100) з кошиком ліворуч — фасад гладкий 16 — під {brand} {series} {size}"
+      basket: {side: L, facade_w: 350}
+      facade_t: 16
+      facade_style: "фарбований МДФ ViyarFronts без фрезерування, 16 мм, торець R2, мат"
+      facade_color: "графіт — RAL 7024 «графітовий сірий» (уточнити у власника), корпус і фасади"
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N4K
+      article_suffix: "П"
+      title: "Тумба підлогова N4 1000 з кошиком праворуч — фасад Коррадо 19 — під {brand} {series} {size}"
+      basket: {side: R, facade_w: 350}
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Коррадо» (рамка), 19 мм, торець R2, мат; мін. фасад 140×170"
+      facade_color: "колір — уточнити (корпус і фасади)"
+      facade_panel_h: 0
+      f0_structural: false
+      mid_rail: null
+      front_rail_h: 80
+      facade_top_gap: 2
+      facade_bottom_gap: 1
+      facade_bottom_h: 357
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N4K
+      article_suffix: "Л"
+      title: "Тумба підлогова N4 1000 з кошиком ліворуч — фасад Коррадо 19 — під {brand} {series} {size}"
+      basket: {side: L, facade_w: 350}
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Коррадо» (рамка), 19 мм, торець R2, мат; мін. фасад 140×170"
+      facade_color: "колір — уточнити (корпус і фасади)"
+      facade_panel_h: 0
+      f0_structural: false
+      mid_rail: null
+      front_rail_h: 80
+      facade_top_gap: 2
+      facade_bottom_gap: 1
+      facade_bottom_h: 357
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N4U
+      article_suffix: "П"
+      title: "Тумба підлогова N4 1000 з кошиком праворуч — фасад Кутки 16 — під {brand} {series} {size}"
+      basket: {side: R, facade_w: 350}
+      facade_t: 16
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Кутки», 16 мм, торець R2, мат; мін. фасад 230×260, ящик 140×260"
+      facade_color: "колір — уточнити (корпус і фасади)"
+      facade_panel_h: 0
+      f0_structural: false
+      mid_rail: null
+      front_rail_h: 80
+      facade_top_gap: 2
+      facade_bottom_gap: 1
+      facade_bottom_h: 357
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N4U
+      article_suffix: "Л"
+      title: "Тумба підлогова N4 1000 з кошиком ліворуч — фасад Кутки 16 — під {brand} {series} {size}"
+      basket: {side: L, facade_w: 350}
+      facade_t: 16
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Кутки», 16 мм, торець R2, мат; мін. фасад 230×260, ящик 140×260"
+      facade_color: "колір — уточнити (корпус і фасади)"
+      facade_panel_h: 0
+      f0_structural: false
+      mid_rail: null
+      front_rail_h: 80
+      facade_top_gap: 2
+      facade_bottom_gap: 1
+      facade_bottom_h: 357
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N4L
+      article_suffix: "П"
+      title: "Тумба підлогова N4 1000 з кошиком праворуч — фасад Лофт 19 — під {brand} {series} {size}"
+      basket: {side: R, facade_w: 350}
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Лофт», 19 мм, торець R2 (лише R2), мат; мін. фасад 140×260"
+      facade_color: "колір — уточнити (корпус і фасади)"
+      facade_panel_h: 0
+      f0_structural: false
+      mid_rail: null
+      front_rail_h: 80
+      facade_top_gap: 2
+      facade_bottom_gap: 1
+      facade_bottom_h: 357
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N4L
+      article_suffix: "Л"
+      title: "Тумба підлогова N4 1000 з кошиком ліворуч — фасад Лофт 19 — під {brand} {series} {size}"
+      basket: {side: L, facade_w: 350}
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Лофт», 19 мм, торець R2 (лише R2), мат; мін. фасад 140×260"
+      facade_color: "колір — уточнити (корпус і фасади)"
+      facade_panel_h: 0
+      f0_structural: false
+      mid_rail: null
+      front_rail_h: 80
+      facade_top_gap: 2
+      facade_bottom_gap: 1
+      facade_bottom_h: 357
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+
+width_from_sink: -10
+depth_from_sink: -2
+height: 720
+floor: true
+legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+t: 16
+t_box: 18
+front_rail_h: 100
+rear_top_rail_h: 120
+rear_bottom_rail_h: 100
+facade_side_gap: 2
+facade_top_gap: 0
+facade_mid_gap: 3
+facade_bottom_gap: 0
+facade_panel_h: 100
+f0_structural: true
+mid_rail: {y: 302, depth: 100}
+facade_bottom_h: 307
+handles: "Ручки — за вибором"
+drawer_bottom_box_h: 260
+drawer_top_box_h: 200
+
+# --- Ящики: короба NL=350 (слив по центру умивальника 1000 близько до перегородки — див. generator/basket.py)
+runner_name: "Направляючі прихованого монтажу Häfele Matrix Runner UM A30, повний висув, з доводчиком і кліпсами 3D, 30 кг, NL=350 мм (арт. Häfele 433.03.283 — звірити)"
+runner_code: "Häfele 433.03.283 (код ВіЯр уточнити)"
+runner_nl: 350
+runner_min_depth: 368
+runner_max_width: 1000
+runner_two_l_rule: false
+drawer_len: 350
+drawer_inner_deduct: 49
+rear_bottom_rail_lift: 50
+drawer_bottom_recess: 13
+siphon_clearance: 50
+u_width: 200
+basket_hw: "Механізм відкидного кошика для білизни (фасад на нижніх завісах + обмежувачі / доводчик) з пластиковим кошиком під внутрішню ширину секції ~330 мм, глибина кошика ≤ 380 мм — модель уточнити"
+
+joint: minifix
+conf_face_d: 7
+conf_edge_d: 5
+conf_edge_depth: 35
+
+sheets:
+  corpus:
+    name: "МДФ-плита шліфована вологостійка Коростень 2800х2070х16 мм (код 55816)"
+    length: 2800
+    width: 2070
+    thickness: 16
+  box:
+    name: "ДСП лам. Kronospan 8100 SM Білий Перл 2800х2070х18 мм, звичайне (не вологостійке) (код ВіЯр 27333)"
+    length: 2800
+    width: 2070
+    thickness: 18
+bands:
+  B2:  {name: "Кромка ABS REHAU 77039 Білий платиновий SM 23x0,8 мм (ВіЯр 12183, верхні торці), клей стандарт", thickness: 0.8, width: 23}
+  B08: {name: "Кромка ABS REHAU 77039 Білий платиновий SM 22x0,4 мм (ВіЯр 93203, приховані торці), клей стандарт", thickness: 0.4, width: 22}

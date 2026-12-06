@@ -72,7 +72,7 @@ def to_xml(project_name, parts, sheets, bands):
         for key in set(p.edges.values()):
             band_info[key]["parts"].append(pid)
         product_xml.append(_product_part(p, pid, band_info))
-        xnc = _xnc(p, pid, ids)
+        xnc = "" if getattr(p, "manual", False) else _xnc(p, pid, ids)
         if xnc:
             xnc_xml.append(xnc)
 

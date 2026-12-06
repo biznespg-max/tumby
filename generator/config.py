@@ -34,7 +34,7 @@ def product_config(model_key, sink_key, size, override=None):
     s = load_sink(sink_key)
     sz = s["sizes"][size]
     c = {k: v for k, v in m.items() if k not in ("izdeliya", "title", "code", "name")}
-    c["article"] = f"{m['code']}-{s['code']}{size}"
+    c["article"] = f"{m['code']}-{s['code']}{size}{m.get('article_suffix', '')}"
     c["name"] = m["title"].format(size=size, brand=s["brand"], series=s["series"])
     c["model"] = model_key
     c["sink"] = {

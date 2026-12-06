@@ -38,7 +38,7 @@ def check(parts):
                     errors.append(f"{p.code}: отверстие в торце {h.side} глубже детали")
     # ViyarPro не сверлит детали короче 200 мм по длинной стороне
     for p in parts:
-        if p.holes and max(p.l, p.w) < 200:
+        if p.holes and max(p.l, p.w) < 200 and not p.manual:
             errors.append(f"{p.code}: {p.l:g} x {p.w:g} - ViyarPro сверлит детали от 200 мм")
     # отверстия в одной пласти не пересекаются
     for p in parts:
@@ -79,7 +79,9 @@ def main():
             continue
         fd = [f for f in facades if f["code"] != "F0"]
         fp = [f for f in facades if f["code"] == "F0"]
-        ftxt = (f"{fp[0]['w']:g} × {fp[0]['h']:g} + " if fp else "") + f"{fd[0]['w']:g} × {fd[0]['h']:g} (2 шт)"
+        ftxt = (f"{fp[0]['w']:g} × {fp[0]['h']:g} + " if fp else "") + (
+            f"{fd[0]['w']:g} × {fd[0]['h']:g} + {fd[1]['w']:g} × {fd[1]['h']:g} + кошик {fd[2]['w']:g} × {fd[2]['h']:g}"
+            if c.get("basket") else f"{fd[0]['w']:g} × {fd[0]['h']:g} (2 шт)")
         rows.append(f"| [{c['article']}]({c['article']}/spec.md) | {c['name']} | "
                     f"{c['width']} × {c['height']} × {c['depth']} | {ftxt} | "
                     f"{sum(p.count for p in parts)} | {area:.2f} м² | {holes} |")

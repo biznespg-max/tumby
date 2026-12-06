@@ -40,6 +40,7 @@ class Part:
     holes: list = field(default_factory=list)
     note: str = ""
     material: str = "box"
+    manual: bool = False   # присадка на місці (деталь < 200 мм — ViyarPro не свердлить)
 
 
 def _all_edges(band):
@@ -47,6 +48,9 @@ def _all_edges(band):
 
 
 def build(c):
+    if c.get("basket"):
+        from . import basket
+        return basket.build(c)
     t = c["t"]
     W, H, D = c["width"], c["height"], c["depth"]
     iw = W - 2 * t                     # внутренняя ширина корпуса

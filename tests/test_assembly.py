@@ -80,6 +80,8 @@ def test_minifix_assembly(prod):
 @pytest.mark.parametrize("prod", PRODUCTS, ids=lambda p: f"{p[0]}-{p[1]}-{p[2]}")
 def test_fits_sink_and_runners(prod):
     c = _cfg(prod)
+    if c.get("basket"):
+        pytest.skip("тумба з кошиком - окремий тест test_basket")
     sk = c["sink"]
     parts, facades, geo = model.build(c)
     assert c["depth"] + (0 if c.get("facade_inset") else c["facade_t"]) <= sk["depth"], "тумба глубже умывальника"
@@ -137,6 +139,8 @@ def test_compatible_sinks(prod):
     чаша не упирается в верхний ящик, слив попадает в вырез под сифон."""
     import math
     c = _cfg(prod)
+    if c.get("basket"):
+        pytest.skip("тумба з кошиком - окремий тест test_basket")
     parts, facades, geo = model.build(c)
     size = c["sink"]["size"]
     for key in c.get("compatible", []):
@@ -152,6 +156,66 @@ def test_compatible_sinks(prod):
         zd = (c["depth"] - s["drain_from_back"]) - geo["front_offset"]
         half = r if zd >= zc else math.sqrt(max(r * r - (zc - zd) ** 2, 0))
         assert half >= 30, f"{key}: слив у края выреза под сифон ({half:.0f})"
+
+
+BASKET = [p for p in PRODUCTS if _cfg(p).get("basket")]
+
+
+def _drain_clear(c, geo, drain_from_back):
+    """Відстань від центру труби сифона до краю зміщеного вирізу у верхньому ящику."""
+    import math
+    r = geo["u_width"] / 2
+    zc = geo["u_from"] + r
+    zd = c["depth"] - drain_from_back
+    dx = abs(geo["drain_x_in_box"] - geo["u_center"])
+    if zd >= zc:
+        return r - dx
+    return r - math.hypot(dx, zc - zd)
+
+
+@pytest.mark.parametrize("prod", BASKET, ids=lambda p: f"{p[0]}-{p[1]}-{p[2]}-{(p[3] or {}).get('code')}{(p[3] or {}).get('article_suffix')}")
+def test_basket(prod):
+    c = _cfg(prod)
+    parts, facades, geo = model.build(c)
+    sk = c["sink"]
+    assert c["depth"] + c["facade_t"] == 445, "глибина з фасадом не 445"
+    assert c["depth"] - c["t"] >= c["runner_nl"] + 3, "напрямна не вміщається"
+    top_box_top = geo["top_drawer_box_bottom"] + c["drawer_top_box_h"]
+    sinks = [(sk["height"], c["depth"] - c["drain_from_front"])]
+    for key in c.get("compatible", []):
+        s = config.load_sink(key)
+        if sk["size"] in s["sizes"]:
+            assert s["sizes"][sk["size"]]["width"] >= c["width"] and s["depth"] >= c["depth"] + c["facade_t"], key
+            sinks.append((s["height"], s["drain_from_back"]))
+    for h, dfb in sinks:
+        assert top_box_top <= c["height"] - h + 10, f"короб упирається в чашу ({top_box_top})"
+        assert _drain_clear(c, geo, dfb) >= 30, f"труба сифона біля краю вирізу ({_drain_clear(c, geo, dfb):.0f})"
+    # слив (центр умивальника) - у секції ящиків, а не за перегородкою
+    lay = geo["layout"]
+    assert lay["dsec"][0] + 60 < c["width"] / 2 < lay["dsec"][1] - 60
+    # верхній ящик під передньою царгою / царгою-фасадом
+    if geo["f0_structural"]:
+        f0 = next(f for f in facades if f["code"] == "F0")
+        assert top_box_top + 5 <= f0["top"] - f0["h"]
+        assert len(f0["holes"]) == 6, "F0: 4 штоки до боковин + 2 до перегородки"
+    else:
+        assert top_box_top + 5 <= c["height"] - c["front_rail_h"]
+    if c.get("mid_rail"):
+        mr = c["mid_rail"]
+        assert geo["bottom_drawer_box_bottom"] + c["drawer_bottom_box_h"] + 8 <= mr["y"]
+        assert mr["y"] + c["t"] + 8 <= geo["top_drawer_box_bottom"]
+    assert c["drawer_top_box_h"] - c["drawer_bottom_recess"] - c["t_box"] >= 86, "обмежувач сифона вищий за короб"
+    # мінімальні розміри фрезеровок ViyarFronts (Кутки: фасад 230×260, ящик 140×260; Коррадо 140×170; Лофт 140×260)
+    for f in facades:
+        if f["code"] != "F0":
+            assert min(f["w"], f["h"]) >= 140 and max(f["w"], f["h"]) >= 260
+    # фасад кошика по осі перегородки: вертикальний зазор над перегородкою
+    f1 = next(f for f in facades if f["code"] == "F1")
+    f3 = next(f for f in facades if f["code"] == "F3")
+    gap_c = (min(f1["x"] + f1["w"], f3["x"] + f3["w"]) + max(f1["x"], f3["x"])) / 2
+    assert abs(gap_c - (geo["partition_x"] + c["t"] / 2)) < 0.6
+    # секція кошика під механізм
+    assert geo["basket_section_width"] >= 320
 
 
 if __name__ == "__main__":

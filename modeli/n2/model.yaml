@@ -7,18 +7,18 @@ name: "N2"
 title: "Тумба підлогова N2 {size}"
 izdeliya:
   - umyvalnik: adamant-quanto
-    sizes: [60]
+    sizes: [60, 70, 80, 90]
     override:
       code: N2G
-      title: "Тумба підлогова N2 600 (царга 100) — фасад гладкий 16 — під {brand} {series} {size}"
+      title: "Тумба підлогова N2 {size}0 (царга 100) — фасад гладкий 16 — під {brand} {series} {size}"
       facade_t: 16
       facade_style: "фарбований МДФ ViyarFronts без фрезерування, 16 мм, торець R2, мат"
       facade_color: "графіт — RAL 7024 «графітовий сірий» (уточнити у власника), корпус і фасади"
   - umyvalnik: adamant-quanto
-    sizes: [60]
+    sizes: [60, 70, 80, 90]
     override:
       code: N2K
-      title: "Тумба підлогова N2 600 (2 ящики) — фасад Коррадо 19 — під {brand} {series} {size}"
+      title: "Тумба підлогова N2 {size}0 (2 ящики) — фасад Коррадо 19 — під {brand} {series} {size}"
       facade_t: 19
       facade_style: "фарбований МДФ ViyarFronts, фрезерування «Коррадо» (рамка), 19 мм, торець R2, мат; мін. фасад 140×170"
       facade_color: "колір — уточнити (корпус і фасади)"
@@ -32,10 +32,10 @@ izdeliya:
       drawer_bottom_box_h: 250
       drawer_top_box_h: 180     # під чашею Cers (найглибша)
   - umyvalnik: adamant-quanto
-    sizes: [60]
+    sizes: [60, 70, 80, 90]
     override:
       code: N2U
-      title: "Тумба підлогова N2 600 (2 ящики) — фасад Кутки 16 — під {brand} {series} {size}"
+      title: "Тумба підлогова N2 {size}0 (2 ящики) — фасад Кутки 16 — під {brand} {series} {size}"
       facade_t: 16
       facade_style: "фарбований МДФ ViyarFronts, фрезерування «Кутки», 16 мм, торець R2, мат; мін. ящик 140×260"
       facade_color: "колір — уточнити (корпус і фасади)"
@@ -49,10 +49,10 @@ izdeliya:
       drawer_bottom_box_h: 250
       drawer_top_box_h: 180     # під чашею Cers (найглибша)
   - umyvalnik: adamant-quanto
-    sizes: [60]
+    sizes: [60, 70, 80, 90]
     override:
       code: N2L
-      title: "Тумба підлогова N2 600 (2 ящики) — фасад Лофт 19 — під {brand} {series} {size}"
+      title: "Тумба підлогова N2 {size}0 (2 ящики) — фасад Лофт 19 — під {brand} {series} {size}"
       facade_t: 19
       facade_style: "фарбований МДФ ViyarFronts, фрезерування «Лофт», 19 мм, торець R2 (лише R2), мат; мін. фасад 140×260"
       facade_color: "колір — уточнити (корпус і фасади)"

@@ -37,6 +37,9 @@ def totals(parts, bands):
 
 
 def spec_md(c, parts, facades, geo, bands):
+    if c.get("basket"):
+        from . import basket
+        return basket.spec_md(c, parts, facades, geo, bands)
     area, band_len, holes, confirmats = totals(parts, bands)
     L = []
     a = L.append
@@ -197,6 +200,9 @@ def spec_md(c, parts, facades, geo, bands):
 
 
 def drawing_svg(c, parts, facades, geo):
+    if c.get("basket"):
+        from . import basket
+        return basket.drawing_svg(c, parts, facades, geo)
     W, H, D, t = c["width"], c["height"], c["depth"], c["t"]
     s = 0.5
     pad = 40

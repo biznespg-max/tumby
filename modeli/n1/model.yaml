@@ -6,34 +6,34 @@ name: "N1"
 title: "Тумба підвісна N1 {size}"
 izdeliya:
   - umyvalnik: adamant-quanto
-    sizes: [60]
+    sizes: [60, 70, 80, 90]
     override:
       code: N1G
-      title: "Тумба підвісна N1 600 — фасад гладкий 16 — під {brand} {series} {size}"
+      title: "Тумба підвісна N1 {size}0 — фасад гладкий 16 — під {brand} {series} {size}"
       facade_t: 16
       facade_style: "фарбований МДФ ViyarFronts без фрезерування, 16 мм, торець R2, мат"
       facade_color: "графіт — RAL 7024 «графітовий сірий» (уточнити у власника), корпус і фасади"
   - umyvalnik: adamant-quanto
-    sizes: [60]
+    sizes: [60, 70, 80, 90]
     override:
       code: N1K
-      title: "Тумба підвісна N1 600 — фасад Коррадо 19 — під {brand} {series} {size}"
+      title: "Тумба підвісна N1 {size}0 — фасад Коррадо 19 — під {brand} {series} {size}"
       facade_t: 19
       facade_style: "фарбований МДФ ViyarFronts, фрезерування «Коррадо» (рамка), 19 мм, торець R2, мат; мін. фасад 140×170"
       facade_color: "колір — уточнити (корпус і фасади)"
   - umyvalnik: adamant-quanto
-    sizes: [60]
+    sizes: [60, 70, 80, 90]
     override:
       code: N1U
-      title: "Тумба підвісна N1 600 — фасад Кутки 16 — під {brand} {series} {size}"
+      title: "Тумба підвісна N1 {size}0 — фасад Кутки 16 — під {brand} {series} {size}"
       facade_t: 16
       facade_style: "фарбований МДФ ViyarFronts, фрезерування «Кутки», 16 мм, торець R2, мат; мін. ящик 140×260"
       facade_color: "колір — уточнити (корпус і фасади)"
   - umyvalnik: adamant-quanto
-    sizes: [60]
+    sizes: [60, 70, 80, 90]
     override:
       code: N1L
-      title: "Тумба підвісна N1 600 — фасад Лофт 19 — під {brand} {series} {size}"
+      title: "Тумба підвісна N1 {size}0 — фасад Лофт 19 — під {brand} {series} {size}"
       facade_t: 19
       facade_style: "фарбований МДФ ViyarFronts, фрезерування «Лофт», 19 мм, торець R2 (лише R2), мат; мін. фасад 140×260"
       facade_color: "колір — уточнити (корпус і фасади)"
