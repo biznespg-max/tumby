@@ -82,6 +82,48 @@ izdeliya:
       facade_bottom_h: 357
       drawer_bottom_box_h: 250
       drawer_top_box_h: 180     # під чашею Cers (найглибша)
+  # 06.12.2026 (6): фасади пеналів і серійних тумб — Маура, Кейв, Урбан, Сансет 64 (щоб тумби й пенали були в одних фасадах)
+  - umyvalnik: adamant-quanto
+    sizes: [60, 70, 80, 90]
+    override:
+      code: N2M
+      title: "Тумба підлогова N2 {size}0 (2 ящики) — фасад Маура 19 — під {brand} {series} {size}"
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Маура» (тонка рамка ~20 мм, лише 19 мм), мат; мін. фасад 140×260 — як серійна Модель 2"
+      facade_color: "NCS S 3020-Y30R, мат (корпус і фасади)"
+      facade_panel_h: 0
+      f0_structural: false
+      mid_rail: null
+      front_rail_h: 80
+      facade_top_gap: 2
+      facade_bottom_gap: 1
+      facade_bottom_h: 357
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+  - umyvalnik: adamant-quanto
+    sizes: [60, 70, 80, 90]
+    override:
+      code: N2V
+      title: "Тумба підлогова N2 {size}0 (царга 100) — фасад Кейв 28 — під {brand} {series} {size}"
+      facade_t: 22
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Кейв 28» (вертикальні смуги, крок 28, лише 22 мм), мат; мін. 70×260"
+      facade_color: "золото RAL 1036 «перламутрове золото» (металік — уточнити у ViyarFronts), корпус у тон"
+  - umyvalnik: adamant-quanto
+    sizes: [60, 70, 80, 90]
+    override:
+      code: N2R
+      title: "Тумба підлогова N2 {size}0 (царга 100) — фасад Урбан 19 — під {brand} {series} {size}"
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Урбан» (вузька рамка ≈27 мм), 19 мм, мат; мін. 70×260 — як серійна Модель 1"
+      facade_color: "білий, як серійні тумби (корпус і фасади)"
+  - umyvalnik: adamant-quanto
+    sizes: [60, 70, 80, 90]
+    override:
+      code: N2S
+      title: "Тумба підлогова N2 {size}0 (царга 100) — фасад Сансет 64 — під {brand} {series} {size}"
+      facade_t: 22
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Сансет 64» (вертикальні хвилі, крок 64, лише 22 мм), мат; мін. 70×260 — як серійна Модель 3; у торців хвиля неповна — ViyarFronts дообробляє торець"
+      facade_color: "білий, як серійні тумби (корпус і фасади)"
 name: "Модель 1"
 title: "Тумба напольная Модель 1 {size} под {brand} {series} {size}"
 

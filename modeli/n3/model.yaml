@@ -105,6 +105,87 @@ izdeliya:
       facade_t: 19
       facade_style: "фарбований МДФ ViyarFronts, фрезерування «Коста», 19 мм, торець R2 (лише R2), мат; мін. фасад 140×260"
       facade_color: "колір — уточнити (корпус і фасади)"
+  # 06.12.2026 (6): фасади пеналів і серійних тумб — Маура, Кейв, Урбан, Сансет 64 (щоб тумби й пенали були в одних фасадах)
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N3M
+      article_suffix: "П"
+      title: "Тумба підвісна N3 1000 з кошиком праворуч — фасад Маура 19 — під {brand} {series} {size}"
+      basket: {side: R, facade_w: 350}
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Маура» (тонка рамка ~20 мм, лише 19 мм), мат; мін. фасад 140×260 — як серійна Модель 2"
+      facade_color: "NCS S 3020-Y30R, мат (корпус і фасади)"
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N3M
+      article_suffix: "Л"
+      title: "Тумба підвісна N3 1000 з кошиком ліворуч — фасад Маура 19 — під {brand} {series} {size}"
+      basket: {side: L, facade_w: 350}
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Маура» (тонка рамка ~20 мм, лише 19 мм), мат; мін. фасад 140×260 — як серійна Модель 2"
+      facade_color: "NCS S 3020-Y30R, мат (корпус і фасади)"
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N3V
+      article_suffix: "П"
+      title: "Тумба підвісна N3 1000 з кошиком праворуч — фасад Кейв 28 — під {brand} {series} {size}"
+      basket: {side: R, facade_w: 350}
+      facade_t: 22
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Кейв 28» (вертикальні смуги, крок 28, лише 22 мм), мат; мін. 70×260"
+      facade_color: "золото RAL 1036 «перламутрове золото» (металік — уточнити у ViyarFronts), корпус у тон"
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N3V
+      article_suffix: "Л"
+      title: "Тумба підвісна N3 1000 з кошиком ліворуч — фасад Кейв 28 — під {brand} {series} {size}"
+      basket: {side: L, facade_w: 350}
+      facade_t: 22
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Кейв 28» (вертикальні смуги, крок 28, лише 22 мм), мат; мін. 70×260"
+      facade_color: "золото RAL 1036 «перламутрове золото» (металік — уточнити у ViyarFronts), корпус у тон"
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N3R
+      article_suffix: "П"
+      title: "Тумба підвісна N3 1000 з кошиком праворуч — фасад Урбан 19 — під {brand} {series} {size}"
+      basket: {side: R, facade_w: 350}
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Урбан» (вузька рамка ≈27 мм), 19 мм, мат; мін. 70×260 — як серійна Модель 1"
+      facade_color: "білий, як серійні тумби (корпус і фасади)"
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N3R
+      article_suffix: "Л"
+      title: "Тумба підвісна N3 1000 з кошиком ліворуч — фасад Урбан 19 — під {brand} {series} {size}"
+      basket: {side: L, facade_w: 350}
+      facade_t: 19
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Урбан» (вузька рамка ≈27 мм), 19 мм, мат; мін. 70×260 — як серійна Модель 1"
+      facade_color: "білий, як серійні тумби (корпус і фасади)"
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N3S
+      article_suffix: "П"
+      title: "Тумба підвісна N3 1000 з кошиком праворуч — фасад Сансет 64 — під {brand} {series} {size}"
+      basket: {side: R, facade_w: 350}
+      facade_t: 22
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Сансет 64» (вертикальні хвилі, крок 64, лише 22 мм), мат; мін. 70×260 — як серійна Модель 3; у торців хвиля неповна — ViyarFronts дообробляє торець"
+      facade_color: "білий, як серійні тумби (корпус і фасади)"
+  - umyvalnik: adamant-quanto
+    sizes: [100]
+    override:
+      code: N3S
+      article_suffix: "Л"
+      title: "Тумба підвісна N3 1000 з кошиком ліворуч — фасад Сансет 64 — під {brand} {series} {size}"
+      basket: {side: L, facade_w: 350}
+      facade_t: 22
+      facade_style: "фарбований МДФ ViyarFronts, фрезерування «Сансет 64» (вертикальні хвилі, крок 64, лише 22 мм), мат; мін. 70×260 — як серійна Модель 3; у торців хвиля неповна — ViyarFronts дообробляє торець"
+      facade_color: "білий, як серійні тумби (корпус і фасади)"
 width_from_sink: -10
 depth_from_sink: -2
 height: 600
