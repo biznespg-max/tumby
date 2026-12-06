@@ -1,0 +1,761 @@
+# «Ексклюзив» (06.12.2026) — тумби 600 у декорах-залишках ВіЯр («чистий розмір: тільки деталі»),
+# фото зразків — ekskluziv/fasady/. Принцип як у серії TG «Античне золото» (modeli/gold):
+# боковини, царги й фасади — з одного листа декору (корпус = фасад), фасади вкладні, гладкі;
+# дно — біле вологостійке ДСП; короба ящиків — звичайне біле ДСП, як у новій лінійці.
+# Кромка на PUR-клей на всіх торцях корпусу, фасадів і дна (декори не вологостійкі).
+# На кожен декор дві тумби: EPnn — підвісна 650 (як TG), ENnn — підлогова 720 + ніжки 100.
+# Все размеры в миллиметрах.
+
+code: EX
+name: Ексклюзив
+title: "Тумба Ексклюзив {size} під {brand} {series} {size}"
+
+izdeliya:
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP01
+      title: "Тумба підвісна Ексклюзив {size}0 — Оксид — під {brand} {series} {size}"
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Saviola Artstone As TR9 «Оксид», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Оксид (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Оксид»"
+          name: "ДСП Saviola Artstone As TR9 «Оксид» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Оксид» (Saviola Artstone As TR9), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN01
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Оксид — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Saviola Artstone As TR9 «Оксид», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Оксид (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Оксид»"
+          name: "ДСП Saviola Artstone As TR9 «Оксид» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Оксид» (Saviola Artstone As TR9), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP02
+      title: "Тумба підвісна Ексклюзив {size}0 — Гранат червоний Perfect Sense — під {brand} {series} {size}"
+      t: 19
+      facade_t: 19
+      facade_style: "МДФ Egger U399 PM/ST9 «Гранат червоний Perfect Sense», 19 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Гранат червоний Perfect Sense (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — МДФ «Гранат червоний Perfect Sense»"
+          name: "МДФ Egger U399 PM/ST9 «Гранат червоний Perfect Sense» 2800х2070х19 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 19
+      bands:
+        BG: {name: "Крайка ABS в тон «Гранат червоний Perfect Sense» (Egger U399 PM/ST9), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN02
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Гранат червоний Perfect Sense — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 19
+      facade_t: 19
+      facade_style: "МДФ Egger U399 PM/ST9 «Гранат червоний Perfect Sense», 19 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Гранат червоний Perfect Sense (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — МДФ «Гранат червоний Perfect Sense»"
+          name: "МДФ Egger U399 PM/ST9 «Гранат червоний Perfect Sense» 2800х2070х19 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 19
+      bands:
+        BG: {name: "Крайка ABS в тон «Гранат червоний Perfect Sense» (Egger U399 PM/ST9), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP03
+      title: "Тумба підвісна Ексклюзив {size}0 — Duna / Fiocco — під {brand} {series} {size}"
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Cleaf FC07 «Duna / Fiocco», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Duna / Fiocco (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Duna / Fiocco»"
+          name: "ДСП Cleaf FC07 «Duna / Fiocco» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Duna / Fiocco» (Cleaf FC07), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN03
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Duna / Fiocco — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Cleaf FC07 «Duna / Fiocco», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Duna / Fiocco (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Duna / Fiocco»"
+          name: "ДСП Cleaf FC07 «Duna / Fiocco» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Duna / Fiocco» (Cleaf FC07), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP04
+      title: "Тумба підвісна Ексклюзив {size}0 — Primofiore — під {brand} {series} {size}"
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Cleaf UA80 «Primofiore», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Primofiore (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Primofiore»"
+          name: "ДСП Cleaf UA80 «Primofiore» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Primofiore» (Cleaf UA80), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN04
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Primofiore — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Cleaf UA80 «Primofiore», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Primofiore (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Primofiore»"
+          name: "ДСП Cleaf UA80 «Primofiore» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Primofiore» (Cleaf UA80), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP05
+      title: "Тумба підвісна Ексклюзив {size}0 — Ares (FB68) — під {brand} {series} {size}"
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Cleaf FB68 «Ares (FB68)», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Ares (FB68) (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Ares (FB68)»"
+          name: "ДСП Cleaf FB68 «Ares (FB68)» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Ares (FB68)» (Cleaf FB68), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN05
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Ares (FB68) — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Cleaf FB68 «Ares (FB68)», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Ares (FB68) (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Ares (FB68)»"
+          name: "ДСП Cleaf FB68 «Ares (FB68)» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Ares (FB68)» (Cleaf FB68), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP06
+      title: "Тумба підвісна Ексклюзив {size}0 — Кашемір 7045 — під {brand} {series} {size}"
+      t: 18
+      facade_t: 18
+      facade_style: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 7045, изнанка світло-сіра PP «Кашемір 7045», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Кашемір 7045 (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — МДФ «Кашемір 7045»"
+          name: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 7045, изнанка світло-сіра PP «Кашемір 7045» 2800х1300х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 1300
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Кашемір 7045» (Niemann Acrylux-MAT (AFP) PREMIUM 7045), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN06
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Кашемір 7045 — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 18
+      facade_t: 18
+      facade_style: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 7045, изнанка світло-сіра PP «Кашемір 7045», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Кашемір 7045 (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — МДФ «Кашемір 7045»"
+          name: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 7045, изнанка світло-сіра PP «Кашемір 7045» 2800х1300х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 1300
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Кашемір 7045» (Niemann Acrylux-MAT (AFP) PREMIUM 7045), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP07
+      title: "Тумба підвісна Ексклюзив {size}0 — Темно-синій 4702 — під {brand} {series} {size}"
+      t: 18
+      facade_t: 18
+      facade_style: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 4702, изнанка PP 4702 «Темно-синій 4702», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Темно-синій 4702 (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — МДФ «Темно-синій 4702»"
+          name: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 4702, изнанка PP 4702 «Темно-синій 4702» 2800х1300х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 1300
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Темно-синій 4702» (Niemann Acrylux-MAT (AFP) PREMIUM 4702), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN07
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Темно-синій 4702 — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 18
+      facade_t: 18
+      facade_style: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 4702, изнанка PP 4702 «Темно-синій 4702», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Темно-синій 4702 (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — МДФ «Темно-синій 4702»"
+          name: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 4702, изнанка PP 4702 «Темно-синій 4702» 2800х1300х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 1300
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Темно-синій 4702» (Niemann Acrylux-MAT (AFP) PREMIUM 4702), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP08
+      title: "Тумба підвісна Ексклюзив {size}0 — Ares (FB03) — під {brand} {series} {size}"
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Cleaf FB03 «Ares (FB03)», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Ares (FB03) (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Ares (FB03)»"
+          name: "ДСП Cleaf FB03 «Ares (FB03)» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Ares (FB03)» (Cleaf FB03), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN08
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Ares (FB03) — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Cleaf FB03 «Ares (FB03)», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Ares (FB03) (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Ares (FB03)»"
+          name: "ДСП Cleaf FB03 «Ares (FB03)» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Ares (FB03)» (Cleaf FB03), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP09
+      title: "Тумба підвісна Ексклюзив {size}0 — Оксид світлий — під {brand} {series} {size}"
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Saviola Artstone As DN6 «Оксид світлий», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Оксид світлий (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Оксид світлий»"
+          name: "ДСП Saviola Artstone As DN6 «Оксид світлий» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Оксид світлий» (Saviola Artstone As DN6), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN09
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Оксид світлий — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Saviola Artstone As DN6 «Оксид світлий», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Оксид світлий (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Оксид світлий»"
+          name: "ДСП Saviola Artstone As DN6 «Оксид світлий» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Оксид світлий» (Saviola Artstone As DN6), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP10
+      title: "Тумба підвісна Ексклюзив {size}0 — Онікс чорний — під {brand} {series} {size}"
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Saviola Blunt A59 «Онікс чорний», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Онікс чорний (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Онікс чорний»"
+          name: "ДСП Saviola Blunt A59 «Онікс чорний» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Онікс чорний» (Saviola Blunt A59), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN10
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Онікс чорний — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Saviola Blunt A59 «Онікс чорний», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Онікс чорний (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Онікс чорний»"
+          name: "ДСП Saviola Blunt A59 «Онікс чорний» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Онікс чорний» (Saviola Blunt A59), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP11
+      title: "Тумба підвісна Ексклюзив {size}0 — Морський 4670 — під {brand} {series} {size}"
+      t: 18
+      facade_t: 18
+      facade_style: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 4670, изнанка біла PP «Морський 4670», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Морський 4670 (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — МДФ «Морський 4670»"
+          name: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 4670, изнанка біла PP «Морський 4670» 2800х1300х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 1300
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Морський 4670» (Niemann Acrylux-MAT (AFP) PREMIUM 4670), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN11
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Морський 4670 — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 18
+      facade_t: 18
+      facade_style: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 4670, изнанка біла PP «Морський 4670», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Морський 4670 (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — МДФ «Морський 4670»"
+          name: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 4670, изнанка біла PP «Морський 4670» 2800х1300х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 1300
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Морський 4670» (Niemann Acrylux-MAT (AFP) PREMIUM 4670), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP12
+      title: "Тумба підвісна Ексклюзив {size}0 — Бронза браш — під {brand} {series} {size}"
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Saviola Verso DZ6 «Бронза браш», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Бронза браш (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Бронза браш»"
+          name: "ДСП Saviola Verso DZ6 «Бронза браш» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Бронза браш» (Saviola Verso DZ6), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN12
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Бронза браш — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Saviola Verso DZ6 «Бронза браш», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Бронза браш (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Бронза браш»"
+          name: "ДСП Saviola Verso DZ6 «Бронза браш» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Бронза браш» (Saviola Verso DZ6), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP13
+      title: "Тумба підвісна Ексклюзив {size}0 — Cheope / Fiocco (Seta) — під {brand} {series} {size}"
+      t: 19
+      facade_t: 19
+      facade_style: "ДСП Cleaf B073 «Cheope / Fiocco (Seta)», 19 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Cheope / Fiocco (Seta) (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Cheope / Fiocco (Seta)»"
+          name: "ДСП Cleaf B073 «Cheope / Fiocco (Seta)» 2800х2070х19 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 19
+      bands:
+        BG: {name: "Крайка ABS в тон «Cheope / Fiocco (Seta)» (Cleaf B073), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN13
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Cheope / Fiocco (Seta) — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 19
+      facade_t: 19
+      facade_style: "ДСП Cleaf B073 «Cheope / Fiocco (Seta)», 19 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Cheope / Fiocco (Seta) (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Cheope / Fiocco (Seta)»"
+          name: "ДСП Cleaf B073 «Cheope / Fiocco (Seta)» 2800х2070х19 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 19
+      bands:
+        BG: {name: "Крайка ABS в тон «Cheope / Fiocco (Seta)» (Cleaf B073), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP14
+      title: "Тумба підвісна Ексклюзив {size}0 — Калакатта біла — під {brand} {series} {size}"
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Saviola Blunt A83 «Калакатта біла», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Калакатта біла (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Калакатта біла»"
+          name: "ДСП Saviola Blunt A83 «Калакатта біла» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Калакатта біла» (Saviola Blunt A83), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN14
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Калакатта біла — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Saviola Blunt A83 «Калакатта біла», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Калакатта біла (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Калакатта біла»"
+          name: "ДСП Saviola Blunt A83 «Калакатта біла» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Калакатта біла» (Saviola Blunt A83), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP15
+      title: "Тумба підвісна Ексклюзив {size}0 — Бордо 3493 — під {brand} {series} {size}"
+      t: 18
+      facade_t: 18
+      facade_style: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 3493, изнанка біла PP «Бордо 3493», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Бордо 3493 (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — МДФ «Бордо 3493»"
+          name: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 3493, изнанка біла PP «Бордо 3493» 2800х1300х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 1300
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Бордо 3493» (Niemann Acrylux-MAT (AFP) PREMIUM 3493), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN15
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Бордо 3493 — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 18
+      facade_t: 18
+      facade_style: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 3493, изнанка біла PP «Бордо 3493», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Бордо 3493 (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — МДФ «Бордо 3493»"
+          name: "МДФ Niemann Acrylux-MAT (AFP) PREMIUM 3493, изнанка біла PP «Бордо 3493» 2800х1300х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 1300
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Бордо 3493» (Niemann Acrylux-MAT (AFP) PREMIUM 3493), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EP16
+      title: "Тумба підвісна Ексклюзив {size}0 — Idea — під {brand} {series} {size}"
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Cleaf FB86 «Idea», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Idea (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Idea»"
+          name: "ДСП Cleaf FB86 «Idea» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Idea» (Cleaf FB86), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+  - umyvalnik: adamant-quanto
+    sizes: [60]
+    override:
+      code: EN16
+      title: "Тумба підлогова Ексклюзив {size}0 на ніжках — Idea — під {brand} {series} {size}"
+      floor: true
+      height: 720
+      legs: "Ніжка меблева h=100 мм, регульована (модель і колір — уточнити)"
+      drawer_bottom_box_h: 250
+      drawer_top_box_h: 180
+      t: 18
+      facade_t: 18
+      facade_style: "ДСП Cleaf FB86 «Idea», 18 мм, вкладні (вровень з боковинами), гладкі, без ручок, кромка в тон по 4 сторонах на PUR"
+      facade_color: "Idea (корпус і фасади одним матеріалом)"
+      sheets:
+        corpus:
+          title: "Корпус і фасади — ДСП «Idea»"
+          name: "ДСП Cleaf FB86 «Idea» 2800х2070х18 мм (код ВіЯр — уточнити; зразок «чистий розмір», лише деталями)"
+          length: 2800
+          width: 2070
+          thickness: 18
+      bands:
+        BG: {name: "Крайка ABS в тон «Idea» (Cleaf FB86), 23×1 мм, PUR — підібрати у ВіЯр", thickness: 1, width: 23}
+
+# --- Корпус ------------------------------------------------------------------
+# Ширина корпуса = ширина умывальника - 10 (край раковины выступает на 5 мм с каждой
+# стороны, вода стекает мимо торцов). Глубина = глубина умывальника - фасад - 3.
+width_from_sink: -10
+depth_from_sink: -3
+height: 650
+t: 18                    # МДФ Acrylux 18 мм, односторонний
+t_box: 18                # короба ящиков: ДСП біле звичайне 18 мм (27333), як у новій лінійці
+
+front_rail_h: 80         # передняя верхняя царга: стоит на ребре заподлицо с передом,
+                         # занимает 19 мм в глубину и не мешает чаше умывальника
+rear_top_rail_h: 120     # задняя верхняя царга (через неё тумба вешается на стену)
+rear_bottom_rail_h: 100  # задняя нижняя царга
+
+# --- Фасады (заказываются отдельно, ViyarFronts) ------------------------------
+facade_t: 18
+facade_style: "задається в кожному виробі (izdeliya → override)"
+facade_color: "задається в кожному виробі"
+facade_side_gap: 2
+facade_top_gap: 2
+facade_mid_gap: 3
+facade_bottom_gap: 1
+
+# --- Ящики: Häfele Matrix Runner UM A30, полное выдвижение, доводчик, клипсы 3D ---
+# Короба из ДСП 18 мм (у Matrix боковина ящика до 19 мм). Внутренняя ширина короба =
+# внутр. ширина корпуса - 49 (по схеме продавца для арт. 433.03.28x; у Häfele встречается и -42 —
+# СВЕРИТЬ с инструкцией в коробке). Длина короба = NL = 400, мин. глубина корпуса 418.
+runner_name: "Направляючі прихованого монтажу Häfele Matrix Runner UM A30, повний висув, з доводчиком і кліпсами 3D, 30 кг, NL=400 мм (арт. Häfele 433.03.284; комплект: пара напрямних + пара кліпс)"
+runner_code: "Häfele 433.03.284 (код ВіЯр уточнити)"
+runner_nl: 400
+runner_min_depth: 418     # мин. внутренняя глубина корпуса для NL=400
+runner_max_width: 1000    # ПРОВЕРИТЬ макс. ширину ящика для 30 кг у Häfele (у TL/TG-100 корпус 990)
+runner_two_l_rule: false
+runner_extra: ""
+drawer_len: 400           # = NL
+drawer_inner_deduct: 49
+rear_bottom_rail_lift: 50 # задняя нижняя царга K5 поднята на 50 мм: под ней задние концы направляющих
+drawer_bottom_recess: 13
+drawer_bottom_box_h: 200
+drawer_top_box_h: 130     # под чашей умывальника
+
+# --- Сифон ----------------------------------------------------------------------
+siphon_clearance: 50
+u_width: 200
+
+# --- Присадка: стыки -----------------------------------------------------------
+# Соединения на минификсах (generator/joints.py): шток Ø5×11 в пласти, Ø8×34 в торце,
+# эксцентрик Ø15 на 24 мм от торца — всё глухое и изнутри. conf_* - разметка стыков.
+joint: minifix
+conf_face_d: 7
+conf_edge_d: 5
+conf_edge_depth: 35
+
+# --- Материалы ВіЯр -----------------------------------------------------------
+facade_inset: true        # фасады вкладные: между боковинами, вровень с их передними торцами
+handles: ""               # фасады гладкие, без ручек и вырезов (ручки - позже)
+one_sided: true           # декор с одной стороны: боковины зеркальные, лицо наружу
+facades_in_cut: true      # фасады режутся из того же листа и входят в файл ViyarPro
+corpus_band: BG           # все торцы корпуса и фасадов в кромке
+bottom_material: bottom   # дно - из белого влагостойкого ДСП
+bottom_band: BW
+sheets:
+  corpus:
+    title: "Корпус и фасады — МДФ Acrylux, односторонний"
+    name: "задається в кожному виробі"
+    length: 2800
+    width: 1300
+    thickness: 18
+  bottom:
+    title: "Дно — ДСП белое влагостойкое"
+    name: "ДСП лам. Kronospan 8100 SM Білий перламутровий вологостійке Р3 2800х2070х18 мм (код 178719, складська програма ВіЯр)"
+    length: 2800
+    width: 2070
+    thickness: 18
+  box:
+    title: "Короба ящиків — ДСП біле"
+    name: "ДСП лам. Kronospan 8100 SM Білий Перл 2800х2070х18 мм, звичайне (не вологостійке) (код ВіЯр 27333) — короба в воду не потрапляють"
+    length: 2800
+    width: 2070
+    thickness: 18
+bands:
+  BG:  {name: "задається в кожному виробі", thickness: 1, width: 23}
+  BW:  {name: "Крайка ABS Білий 23х0,8мм REHAU 11372, код 88169 (дно; подобрать в тон Kronospan 8100 SM)", thickness: 0.8, width: 23}
+  B2:  {name: "Кромка ABS REHAU 77039 Білий платиновий SM 23x0,8 мм (ВіЯр 12183, верхні торці коробів), клей стандарт", thickness: 0.8, width: 23}
+  B08: {name: "Кромка ABS REHAU 77039 Білий платиновий SM 22x0,4 мм (ВіЯр 93203, приховані торці коробів), клей стандарт", thickness: 0.4, width: 22}
+
+corpus_notes:
+  - "**Кромка на PUR-клей — на всех торцах всех деталей** (корпус, фасады, дно, короба). Декоры (ДСП Cleaf / Saviola, МДФ Niemann / Egger) **не влагостойкие**, PUR-шов защищает торцы от воды. В ViyarPro при заказе выбрать крайкування ПУР."
+  - "Лицевая сторона декора — наружу: боковины K1Л/K1П зеркальные, фасады — лицом наружу (Niemann Acrylux — односторонний, у ДСП Cleaf/Saviola декор с двух сторон). Текстура «зліва направо» — у всех деталей вдоль длины (горизонтально); у мрамора и браша — проверить рисунок на раскрое."
+  - "**Дно K2** — белое влагостойкое ДСП, стоит за фасадами (отступ 18 мм). **Фасады вкладные**: стоят между боковинами вровень с их передними торцами, по бокам видна кромка торцов боковин в тон декора."
+assembly_step0: "0. Декор — наружу. Все отверстия под минификсы — с внутренней (белой) стороны, снаружи боковины чистые."

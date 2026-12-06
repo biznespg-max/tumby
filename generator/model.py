@@ -126,7 +126,8 @@ def build(c):
 
     bm = c.get("bottom_material", "corpus")
     be = _all_edges(c["bottom_band"]) if c.get("bottom_band") else dict(ce)
-    parts.append(Part("K2", "Дно", "Корпус", iw, Db, t, 1, be,
+    tb = c.get("sheets", {}).get(bm, {}).get("thickness", t)   # дно з іншого листа (біле ДСП 18 при корпусі 19)
+    parts.append(Part("K2", "Дно", "Корпус", iw, Db, tb, 1, be,
                       [edge("left", z - f0) for z in bottom_conf]
                       + [edge("right", z - f0) for z in bottom_conf]
                       + ([] if rb_lift else [face(x, Db - half) for x in rail_bottom_x]),
