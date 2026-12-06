@@ -1,0 +1,63 @@
+# KV — тумба «Кейв» під Adamant SLIT 80 (нова лінійка, 06.12.2026): підвісна 800 × 400 × 445, ОДИН ящик,
+# фасад ViyarFronts «Кейв 28» (вертикальні смуги, крок 28) — лише 22 мм, золото RAL (номер — від власника).
+# Основа — Модель 3 / N1; ящик під сифон з П-вирізом (Mesan) стоїть на дні.
+code: KV
+title: "Тумба підвісна «Кейв» {size}0 — 1 ящик — під {brand} {series} {size}"
+izdeliya:
+  - umyvalnik: adamant-slit
+    sizes: [80]
+
+width_from_sink: -10
+depth_from_sink: -5          # 450 - 5 - 22 = 423 корпус, з фасадом 445
+height: 400
+floor: false
+single_drawer: true
+t: 16
+t_box: 18
+front_rail_h: 80
+rear_top_rail_h: 120
+rear_bottom_rail_h: 100
+
+facade_t: 22
+facade_style: "фарбований МДФ ViyarFronts, фрезерування «Кейв 28» (вертикальні смуги, крок 28), 22 мм, мат; мін. 70×260"
+facade_color: "золото — RAL уточнити у власника (корпус у тон або той самий RAL)"
+facade_side_gap: 2
+facade_top_gap: 2
+facade_mid_gap: 3
+facade_bottom_gap: 1
+handles: "Blum TIP-ON для ящика (без ручки — смуги Кейв) або ручка за вибором"
+
+drawer_top_box_h: 200
+runner_name: "Направляючі прихованого монтажу Häfele Matrix Runner UM A30, повний висув, з доводчиком і кліпсами 3D, 30 кг, NL=400 мм (арт. Häfele 433.03.284)"
+runner_code: "Häfele 433.03.284 (код ВіЯр уточнити)"
+runner_nl: 400
+runner_min_depth: 418
+runner_max_width: 1000
+runner_two_l_rule: false
+runner_extra: ""
+drawer_len: 400
+drawer_inner_deduct: 49
+rear_bottom_rail_lift: 50
+drawer_bottom_recess: 13
+siphon_clearance: 50
+u_width: 200
+
+joint: minifix
+conf_face_d: 7
+conf_edge_d: 5
+conf_edge_depth: 35
+
+sheets:
+  corpus:
+    name: "МДФ-плита шліфована вологостійка Коростень 2800х2070х16 мм (код 55816)"
+    length: 2800
+    width: 2070
+    thickness: 16
+  box:
+    name: "ДСП лам. Kronospan 8100 SM Білий Перл 2800х2070х18 мм, звичайне (не вологостійке) (код ВіЯр 27333)"
+    length: 2800
+    width: 2070
+    thickness: 18
+bands:
+  B2:  {name: "Кромка ABS REHAU 77039 Білий платиновий SM 23x0,8 мм (ВіЯр 12183, верхні торці), клей стандарт", thickness: 0.8, width: 23}
+  B08: {name: "Кромка ABS REHAU 77039 Білий платиновий SM 22x0,4 мм (ВіЯр 93203, приховані торці), клей стандарт", thickness: 0.4, width: 22}

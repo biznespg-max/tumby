@@ -171,25 +171,27 @@ def build(c):
         return ys, ([face(half, y) for y in ys] + [face(back_x, y) for y in ys]
                     + [face(x, yb) for x in bottom_xs])
 
+    single = bool(c.get("single_drawer"))   # один ящик на всю висоту (Кейв під SLIT)
     # --- нижний ящик: обычный короб
-    hb = c["drawer_bottom_box_h"]
-    bot_depth = L - 2 * t
-    bot_xs = [60, L / 2, L - 60]
-    ys, holes = box_side_holes(hb, bot_xs)
+    hb = c.get("drawer_bottom_box_h", 0)
     edges_box = {"top": "B2", "left": "B08", "right": "B08", "bottom": "B08"}
-    parts.append(Part("N1", "Боковина ящика", "Нижний ящик", L, hb, t, 2, edges_box, holes,
-                      "x - от переднего торца короба."))
-    parts.append(Part("N2", "Передняя стенка ящика", "Нижний ящик", wi, hb, t, 1, edges_box,
-                      [edge("left", y) for y in ys] + [edge("right", y) for y in ys]
-                      + [face(x, yb) for x in front_bottom_conf],
-                      "К ней изнутри крепится фасад."))
-    parts.append(Part("N3", "Задняя стенка ящика", "Нижний ящик", wi, hb, t, 1, edges_box,
-                      [edge("left", y) for y in ys] + [edge("right", y) for y in ys],
-                      "Отверстия под задние крючки направляющих - по шаблону из инструкции направляющих."))
-    parts.append(Part("N4", "Дно ящика", "Нижний ящик", wi, bot_depth, t, 1, _all_edges("B08"),
-                      [edge("left", x - t) for x in bot_xs] + [edge("right", x - t) for x in bot_xs]
-                      + [edge("bottom", x) for x in front_bottom_conf],
-                      "Нижний торец - передний. Поднято на 13 мм от низа боковин."))
+    if not single:
+        bot_depth = L - 2 * t
+        bot_xs = [60, L / 2, L - 60]
+        ys, holes = box_side_holes(hb, bot_xs)
+        parts.append(Part("N1", "Боковина ящика", "Нижний ящик", L, hb, t, 2, edges_box, holes,
+                          "x - от переднего торца короба."))
+        parts.append(Part("N2", "Передняя стенка ящика", "Нижний ящик", wi, hb, t, 1, edges_box,
+                          [edge("left", y) for y in ys] + [edge("right", y) for y in ys]
+                          + [face(x, yb) for x in front_bottom_conf],
+                          "К ней изнутри крепится фасад."))
+        parts.append(Part("N3", "Задняя стенка ящика", "Нижний ящик", wi, hb, t, 1, edges_box,
+                          [edge("left", y) for y in ys] + [edge("right", y) for y in ys],
+                          "Отверстия под задние крючки направляющих - по шаблону из инструкции направляющих."))
+        parts.append(Part("N4", "Дно ящика", "Нижний ящик", wi, bot_depth, t, 1, _all_edges("B08"),
+                          [edge("left", x - t) for x in bot_xs] + [edge("right", x - t) for x in bot_xs]
+                          + [edge("bottom", x) for x in front_bottom_conf],
+                          "Нижний торец - передний. Поднято на 13 мм от низа боковин."))
 
     # --- верхний ящик: обычный короб + П-образный вырез с полукругом под ограничитель сифона
     # (Mesan W=160 L=245 H=86 R=80, ВіЯр 228527 белый). Вырез в дне V4 - от задней стенки вперёд,
@@ -234,15 +236,17 @@ def build(c):
     ph = c.get("facade_panel_h", 0)            # фальш-панель (0 - без неё)
     gaps = c["facade_top_gap"] + c["facade_bottom_gap"] + c["facade_mid_gap"] * (2 if ph else 1)
     usable = H - gaps - ph
-    fh_bot = c.get("facade_bottom_h") or usable / 2   # нижний фасад (верхний - остаток)
+    if single:
+        gaps -= c["facade_mid_gap"]
+        usable = H - gaps - ph
+    fh_bot = 0 if single else (c.get("facade_bottom_h") or usable / 2)   # нижний фасад (верхний - остаток)
     fh = usable - fh_bot                       # верхний фасад
     facades = []
     if ph:
         facades.append({"code": "F0", "name": "Фальш-панель (неподвижная, на царгу K3)", "w": fw, "h": ph})
     facades += [
-        {"code": "F1", "name": "Фасад верхнего ящика", "w": fw, "h": fh},
-        {"code": "F2", "name": "Фасад нижнего ящика", "w": fw, "h": fh_bot},
-    ]
+        {"code": "F1", "name": "Фасад ящика" if single else "Фасад верхнего ящика", "w": fw, "h": fh},
+    ] + ([] if single else [{"code": "F2", "name": "Фасад нижнего ящика", "w": fw, "h": fh_bot}])
     y = H - c["facade_top_gap"]                # верх фасада, от низа корпуса
     for f in facades:
         f["top"] = y
@@ -263,7 +267,7 @@ def build(c):
         "inner_width": iw, "drawer_inner_width": wi, "drawer_outer_width": wi + 2 * t,
         "u_from": zf, "wing_w": wing_w, "u_width": uw, "facade_w": fw, "facade_h": fh, "front_offset": f0,
         "facade_bottom_h": fh_bot,
-        "top_drawer_box_bottom": c["facade_bottom_gap"] + fh_bot + c["facade_mid_gap"] + c.get("top_box_lift", 20),
+        "top_drawer_box_bottom": (c["t"] + 3) if single else c["facade_bottom_gap"] + fh_bot + c["facade_mid_gap"] + c.get("top_box_lift", 20),
         "bottom_drawer_box_bottom": c["t"] + 3,
     }
     if f0s:

@@ -1,0 +1,14 @@
+# Умивальник Adamant SLIT 80 — щілинний, накладний, штучний камінь, з переливом.
+# Габарит 800 × 450 × 165 (adamantopt.com.ua, 06.12.2026). Креслення з положенням зливу виробник не публікує —
+# drain_from_back і bowl_drop — ОЦІНКА, ЗАМІРЯТИ на зразку перед замовленням.
+brand: Adamant
+series: SLIT
+code: S
+
+depth: 450
+height: 165
+bowl_depth: 300
+bowl_drop: 150
+drain_from_back: 240        # ОЦІНКА
+sizes:
+  80: {width: 800, bowl_width: 600, ean: ""}

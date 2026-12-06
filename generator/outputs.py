@@ -44,7 +44,7 @@ def spec_md(c, parts, facades, geo, bands):
     L = []
     a = L.append
     a(f"# {c['name']}\n")
-    a(f"Корпус {c['width']} × {c['height']} × {c['depth']} мм (Ш × В × Г), {'напольный (на ножках, высота без ножек)' if c.get('floor') else 'подвесной'}, 2 ящика.  ")
+    a(f"Корпус {c['width']} × {c['height']} × {c['depth']} мм (Ш × В × Г), {'напольный (на ножках, высота без ножек)' if c.get('floor') else 'подвесной'}, {'1 ящик' if c.get('single_drawer') else '2 ящика'}.  ")
     sk = c["sink"]
     a(f"Артикул: **{c['article']}**. Умывальник: {sk['brand']} {sk['series']} {sk['size']} "
       f"({sk['width']} × {sk['depth']} × {sk['height']} мм, EAN {sk['ean']}).  ")
@@ -116,7 +116,7 @@ def spec_md(c, parts, facades, geo, bands):
     a("## Фурнитура\n")
     a("| Позиция | Код ВіЯр | Кол-во |")
     a("|---|---|---|")
-    a(f"| {c['runner_name']} | {c['runner_code']} | 2 компл. |")
+    a(f"| {c['runner_name']} | {c['runner_code']} | {1 if c.get('single_drawer') else 2} компл. |")
     if c.get("runner_extra"):
         a(f"| {c['runner_extra']} | — | — |")
     if c.get("joint", "minifix") == "minifix":
@@ -129,7 +129,7 @@ def spec_md(c, parts, facades, geo, bands):
     if any(f["code"] == "F0" and not geo.get("f0_structural") for f in facades):
         a("| Саморез 4×30 (фальш-панель F0 к царге K3 изнутри) | — | 4–6 |")
     if c.get("handles", "Ручки (выбрать под фасад)"):
-        a(f"| {c.get('handles', 'Ручки (выбрать под фасад)')} | — | 2 |")
+        a(f"| {c.get('handles', 'Ручки (выбрать под фасад)')} | — | {1 if c.get('single_drawer') else 2} |")
     if c.get("floor"):
         a(f"| {c.get('legs', 'Ножки регулируемые (выбрать)')} | — | 4 |")
         a("| Крепление к стене от опрокидывания: 2 шурупа 6×60 через заднюю верхнюю царгу | — | 1 компл. |")
@@ -142,11 +142,13 @@ def spec_md(c, parts, facades, geo, bands):
     a("## Важные размеры\n")
     a(f"- Внутренняя ширина корпуса: {_n(geo['inner_width'])} мм.")
     a(f"- Короб ящика: наружная ширина {_n(geo['drawer_outer_width'])} мм, внутренняя {_n(geo['drawer_inner_width'])} мм, длина {c['drawer_len']} мм.")
-    a(f"- Короба: нижний {c['drawer_bottom_box_h']} мм, верхний {c['drawer_top_box_h']} мм (ниже чаши умывальника).")
+    a(f"- Короб ящика {c['drawer_top_box_h']} мм (ниже чаши умывальника)." if c.get("single_drawer") else
+      f"- Короба: нижний {c['drawer_bottom_box_h']} мм, верхний {c['drawer_top_box_h']} мм (ниже чаши умывальника).")
     a(f"- Вырез под сифон в дне верхнего ящика (фрезеровка в ViyarPro): {_n(geo['u_width'])} мм шириной, {_n(c['drawer_len'] - c['t_box'] - geo['u_from'])} мм от задней стенки, передний край — полукруг R{_n(geo['u_width']/2)}. "
       "В задней стенке — щель на всю высоту (стенка из двух половинок). В вырез ставится ограничитель сифона Mesan W160 L245 H86 R80, белый (ВіЯр 228527). "
       f"Центр слива принят в {c['drain_from_front']} мм от переднего края корпуса.")
-    a(f"- Низ короба нижнего ящика ≈ {_n(geo['bottom_drawer_box_bottom'])} мм от низа корпуса, верхнего ≈ {_n(geo['top_drawer_box_bottom'])} мм "
+    a(f"- Низ короба ≈ {_n(geo['top_drawer_box_bottom'])} мм от низа корпуса " if c.get("single_drawer") else
+      f"- Низ короба нижнего ящика ≈ {_n(geo['bottom_drawer_box_bottom'])} мм от низа корпуса, верхнего ≈ {_n(geo['top_drawer_box_bottom'])} мм "
       "(точно — по фасадам, дальше регулировка 3D).\n")
 
     a("## Что проверить перед заказом\n")
@@ -177,7 +179,8 @@ def spec_md(c, parts, facades, geo, bands):
           "(вкладной фасад встаёт вровень с корпусом), высота — по фасадам.")
     else:
         a("2. Направляющие к боковинам саморезами 4×16, передний край — по краю корпуса, высота — по фасадам.")
-    a("3. Нижний ящик: боковины N1 + передняя N2 + задняя N3 + дно N4 (дно поднято на 13 мм), на минификсах.")
+    if not c.get("single_drawer"):
+        a("3. Нижний ящик: боковины N1 + передняя N2 + задняя N3 + дно N4 (дно поднято на 13 мм), на минификсах.")
     a("4. Верхний ящик (на минификсах): боковины V1, передняя V2, половинки задней стенки V3Л и V3П, дно V4 с вырезом. "
       "В вырез дна вставить пластиковый ограничитель сифона (Mesan 228527) и закрепить по инструкции.")
     a("5. Отверстия под задние крючки направляющих в задних стенках — по шаблону из инструкции направляющих.")
@@ -245,8 +248,8 @@ def drawing_svg(c, parts, facades, geo):
         a(f'<rect x="{sx + f0*s}" y="{oy + (H - mr["y"] - t)*s}" width="{mr["depth"]*s}" height="{t*s}" fill="#ccc"/>')
     a(f'<rect x="{sx + (D - t)*s}" y="{oy}" width="{t*s}" height="{c["rear_top_rail_h"]*s}" fill="#ccc"/>')
     a(f'<rect x="{sx + (D - t)*s}" y="{oy + (H - t - c["rear_bottom_rail_h"])*s}" width="{t*s}" height="{c["rear_bottom_rail_h"]*s}" fill="#ccc"/>')
-    for yb, hb in ((geo["bottom_drawer_box_bottom"], c["drawer_bottom_box_h"]),
-                   (geo["top_drawer_box_bottom"], c["drawer_top_box_h"])):
+    for yb, hb in (() if c.get("single_drawer") else ((geo["bottom_drawer_box_bottom"], c["drawer_bottom_box_h"]),)) + (
+                   (geo["top_drawer_box_bottom"], c["drawer_top_box_h"]),):
         a(f'<rect x="{sx + f0*s}" y="{oy + (H - yb - hb)*s}" width="{c["drawer_len"]*s}" height="{hb*s}" fill="#fff6e0" stroke="#b07a00"/>')
     if f0:
         for f in facades:

@@ -100,6 +100,8 @@ def placements(c, geo):
         ("V3Л", (t, 0, L - t), X, Y, Z), ("V3П", (t + wi - bw, 0, L - t), X, Y, Z),
         ("V4", (t, rec, L - t), X, mul(Z, -1), Y),
     ]
+    if c.get("single_drawer"):
+        return {"Корпус": corpus, "Верхний ящик": top_box}
     return {"Корпус": corpus, "Нижний ящик": bottom_box, "Верхний ящик": top_box}
 
 

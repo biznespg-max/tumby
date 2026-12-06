@@ -129,7 +129,8 @@ def test_fits_sink_and_runners(prod):
     # ограничитель сифона Mesan H=86 помещается в верхнем ящике (над дном короба)
     assert c["drawer_top_box_h"] - c["drawer_bottom_recess"] - c["t_box"] >= 86, "ограничитель сифона выше короба"
     # короб нижнего ящика не доходит до верхнего
-    assert geo["bottom_drawer_box_bottom"] + c["drawer_bottom_box_h"] < geo["top_drawer_box_bottom"]
+    if not c.get("single_drawer"):
+        assert geo["bottom_drawer_box_bottom"] + c["drawer_bottom_box_h"] < geo["top_drawer_box_bottom"]
 
 
 

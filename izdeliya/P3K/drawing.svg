@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="653" height="800" viewBox="0 0 653 800" font-family="Arial" font-size="11">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="30" font-size="13" font-weight="bold">P3K — Пенал на ніжках P3 400 з відкидним кошиком — фасад Коррадо 19</text>
+<rect x="70" y="70" width="128.0" height="608.0" fill="#f4f4f4" stroke="#999"/>
+<rect x="70.64" y="486.96000000000004" width="126.72" height="191.04" fill="#f5ece8" stroke="#333"/>
+<text x="134.0" y="586.48" text-anchor="middle">F1 396×597</text>
+<rect x="70.64" y="422.96" width="126.72" height="63.04" fill="#e8f5e8" stroke="#333"/>
+<text x="134.0" y="458.47999999999996" text-anchor="middle">F2 396×197</text>
+<rect x="70.64" y="70.64" width="126.72" height="351.36" fill="#e8eef5" stroke="#333"/>
+<text x="134.0" y="250.32" text-anchor="middle">F3 396×1098</text>
+<rect x="76.4" y="678.0" width="6.4" height="32.0" fill="#666"/>
+<rect x="185.2" y="678.0" width="6.4" height="32.0" fill="#666"/>
+<text x="134.0" y="726.0" text-anchor="middle">400</text>
+<text x="64" y="374.0" text-anchor="end">1900</text>
+<text x="278.0" y="62" font-weight="bold">Розріз (перед ліворуч)</text>
+<rect x="278.0" y="70" width="104.96000000000001" height="608.0" fill="none" stroke="#333"/>
+<rect x="278.0" y="483.92" width="104.96000000000001" height="5.12" fill="#bbb"/>
+<text x="388.96000000000004" y="490.48">590.5</text>
+<rect x="278.0" y="419.92" width="104.96000000000001" height="5.12" fill="#bbb"/>
+<text x="388.96000000000004" y="426.48">790.5</text>
+<rect x="278.0" y="672.88" width="104.96000000000001" height="5.12" fill="#bbb"/>
+<rect x="278.0" y="70.0" width="104.96000000000001" height="5.12" fill="#bbb"/>
+<rect x="278.0" y="299.8666666666667" width="98.56" height="5.12" fill="none" stroke="#888" stroke-dasharray="3 2"/>
+<rect x="278.0" y="184.93333333333328" width="98.56" height="5.12" fill="none" stroke="#888" stroke-dasharray="3 2"/>
+<rect x="278.0" y="434.96" width="96.0" height="48.0" fill="#fff6e0" stroke="#b07a00"/>
+<rect x="271.92" y="486.96000000000004" width="6.08" height="191.04" fill="#e8eef5" stroke="#333"/>
+<rect x="271.92" y="422.96" width="6.08" height="63.04" fill="#e8eef5" stroke="#333"/>
+<rect x="271.92" y="70.64" width="6.08" height="351.36" fill="#e8eef5" stroke="#333"/>
+<rect x="382.96000000000004" y="70" width="0.96" height="608.0" fill="#d8c8a8"/>
+<text x="330.48" y="694.0" text-anchor="middle">328 + 19 + 3 = 350</text>
+</svg>
