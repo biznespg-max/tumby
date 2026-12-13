@@ -150,9 +150,12 @@ def build(c):
                         ("Стоит на ребре" + (f" с отступом {f0} мм от переднего края боковин (за вкладным фасадом)" if f0 else " заподлицо с передним краем")
                          + ", верхний торец - под умывальником. Закрыта фасадом."), "corpus"))
 
-    parts.append(Part("K4", "Царга задняя верхняя", "Корпус", iw, rt_h, t, 1, dict(ce),
+    k4m = c.get("rear_top_rail_material", "corpus")   # задня верхня царга з іншого листа (напр. ДСП як дно)
+    k4e = _all_edges(c["rear_top_rail_band"]) if c.get("rear_top_rail_band") else dict(ce)
+    k4t = c.get("sheets", {}).get(k4m, {}).get("thickness", t)
+    parts.append(Part("K4", "Царга задняя верхняя", "Корпус", iw, rt_h, k4t, 1, k4e,
                       [edge("left", y) for y in rt_conf] + [edge("right", y) for y in rt_conf],
-                      "Стоит вертикально заподлицо с задним краем. Через неё тумба крепится к стене.", "corpus"))
+                      "Стоит вертикально заподлицо с задним краем. Через неё тумба крепится к стене.", k4m))
 
     if has_rb:
       parts.append(Part("K5", "Царга задняя нижняя", "Корпус", iw, rb_h, t, 1, dict(ce),

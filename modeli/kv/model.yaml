@@ -21,6 +21,8 @@ rear_bottom_rail_h: 0
 bottom_short: 150         # 13.12.2026: дно коротше на 150 ззаду — місце під злив і підводку
 bottom_material: box      # 13.12.2026: дно не фарбуємо — ДСП 7045 Шампань 16, як короб
 bottom_band: B2
+rear_top_rail_material: box   # 13.12.2026: K4 не фарбуємо — ДСП Шампань, як дно
+rear_top_rail_band: B2
 
 facade_t: 22
 facade_style: "фарбований МДФ ViyarFronts, фрезерування «Кейв 28» (вертикальні смуги, крок 28), 22 мм, мат; мін. 70×260"
