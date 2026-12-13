@@ -104,6 +104,10 @@ def test_fits_sink_and_runners(prod):
     assert geo["wing_w"] >= 200, f"половинка задней стенки короче 200 мм: {geo['wing_w']}"
     # слив попадает в полукруг выреза под ограничитель сифона: труба Ø40 проходит с запасом
     import math
+    if not c.get("siphon_cut", True):
+        zd = c["drain_from_front"] - geo["front_offset"]
+        assert zd - 20 >= c["drawer_len"] + 5, f"без вырезу труба зливу (Ø40, вісь {zd}) зачіпає короб {c['drawer_len']}"
+        return
     r = geo["u_width"] / 2
     zc = geo["u_from"] + r                                  # центр дуги от переда короба
     zd = c["drain_from_front"] - geo["front_offset"]        # слив от переда короба

@@ -11,7 +11,7 @@
 <text x="34" y="252.5" text-anchor="end">400</text>
 <text x="492.5" y="40" font-size="13" font-weight="bold">Разрез сбоку (перед слева)</text>
 <rect x="492.5" y="152.5" width="209.0" height="200.0" fill="none" stroke="#333"/>
-<rect x="492.5" y="344.5" width="100.0" height="8.0" fill="#ccc"/>
+<rect x="492.5" y="344.5" width="134.0" height="8.0" fill="#ccc"/>
 <rect x="492.5" y="152.5" width="8.0" height="40.0" fill="#ccc"/>
 <rect x="693.5" y="152.5" width="8.0" height="60.0" fill="#ccc"/>
 <rect x="492.5" y="243.0" width="125.0" height="100.0" fill="#fff6e0" stroke="#b07a00"/>

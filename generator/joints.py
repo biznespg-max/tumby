@@ -98,6 +98,10 @@ def placements(c, geo):
         ("V2", (t, 0, 0), X, Y, Z),
         ("V3Л", (t, 0, L - t), X, Y, Z), ("V3П", (t + wi - bw, 0, L - t), X, Y, Z),
         ("V4", (t, rec, L - t), X, mul(Z, -1), Y),
+    ] if c.get("siphon_cut", True) else [
+        ("V1", (0, 0, 0), Z, Y, X), ("V1", (wo - t, 0, 0), Z, Y, X),
+        ("V2", (t, 0, 0), X, Y, Z), ("V3", (t, 0, L - t), X, Y, Z),
+        ("V4", (t, rec, t), X, Z, Y),
     ]
     if c.get("single_drawer"):
         return {"Корпус": corpus, "Верхний ящик": top_box}

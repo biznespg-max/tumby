@@ -145,7 +145,10 @@ def spec_md(c, parts, facades, geo, bands):
     a(f"- Короб ящика: наружная ширина {_n(geo['drawer_outer_width'])} мм, внутренняя {_n(geo['drawer_inner_width'])} мм, длина {c['drawer_len']} мм.")
     a(f"- Короб ящика {c['drawer_top_box_h']} мм (ниже чаши умывальника)." if c.get("single_drawer") else
       f"- Короба: нижний {c['drawer_bottom_box_h']} мм, верхний {c['drawer_top_box_h']} мм (ниже чаши умывальника).")
-    a(f"- Вырез под сифон в дне верхнего ящика (фрезеровка в ViyarPro): {_n(geo['u_width'])} мм шириной, {_n(c['drawer_len'] - c['t_box'] - geo['u_from'])} мм от задней стенки, передний край — полукруг R{_n(geo['u_width']/2)}. "
+    if not c.get("siphon_cut", True):
+        a(f"- Ящик без выреза под сифон (плоский сифон). Центр слива принят в {c['drain_from_front']} мм от переднего края корпуса, ящик — {c['drawer_len']} мм.")
+    else:
+      a(f"- Вырез под сифон в дне верхнего ящика (фрезеровка в ViyarPro): {_n(geo['u_width'])} мм шириной, {_n(c['drawer_len'] - c['t_box'] - geo['u_from'])} мм от задней стенки, передний край — полукруг R{_n(geo['u_width']/2)}. "
       "В задней стенке — щель на всю высоту (стенка из двух половинок). "
       + ("В вырез ставится ограничитель сифона Mesan W160 L245 H86 R80, белый (ВіЯр 228527). " if c.get("siphon_limiter", True) else "Ограничитель не ставится: торцы выреза закрыты кромкой. ")
       + f"Центр слива принят в {c['drain_from_front']} мм от переднего края корпуса.")
@@ -184,7 +187,8 @@ def spec_md(c, parts, facades, geo, bands):
         a("2. Направляющие к боковинам саморезами 4×16, передний край — по краю корпуса, высота — по фасадам.")
     if not c.get("single_drawer"):
         a("3. Нижний ящик: боковины N1 + передняя N2 + задняя N3 + дно N4 (дно поднято на 13 мм), на минификсах.")
-    a("4. Верхний ящик (на минификсах): боковины V1, передняя V2, половинки задней стенки V3Л и V3П, дно V4 с вырезом. "
+    a(("4. Ящик (на минификсах): боковины V1, передняя V2, задняя V3, дно V4 (поднято на 13 мм). " if not c.get("siphon_cut", True) else
+       "4. Верхний ящик (на минификсах): боковины V1, передняя V2, половинки задней стенки V3Л и V3П, дно V4 с вырезом. ")
       + ("В вырез дна вставить пластиковый ограничитель сифона (Mesan 228527) и закрепить по инструкции." if c.get("siphon_limiter", True) else ""))
     a("5. Отверстия под задние крючки направляющих в задних стенках — по шаблону из инструкции направляющих.")
     if geo.get("f0_structural"):
@@ -271,9 +275,9 @@ def drawing_svg(c, parts, facades, geo):
     a(f'<rect x="{px}" y="{py}" width="{wo*s}" height="{L*s}" fill="#fff6e0" stroke="#b07a00"/>')
     ux = px + (t + (wi - uw) / 2) * s
     r_ = uw / 2
-    a(f'<path d="M{ux},{py + (L - t)*s} V{py + (zf + r_)*s} A{r_*s},{r_*s} 0 0 1 {ux + uw*s},{py + (zf + r_)*s} V{py + (L - t)*s}" fill="white" stroke="#b07a00"/>')
+    if uw: a(f'<path d="M{ux},{py + (L - t)*s} V{py + (zf + r_)*s} A{r_*s},{r_*s} 0 0 1 {ux + uw*s},{py + (zf + r_)*s} V{py + (L - t)*s}" fill="white" stroke="#b07a00"/>')
     a(f'<circle cx="{px + wo*s/2}" cy="{py + c["drain_from_front"]*s}" r="{35*s}" fill="none" stroke="#1E90FF"/>')
-    a(f'<text x="{px + wo*s/2}" y="{py + L*s - 10}" text-anchor="middle">вырез {uw}</text>')
+    if uw: a(f'<text x="{px + wo*s/2}" y="{py + L*s - 10}" text-anchor="middle">вырез {uw}</text>')
     a(f'<text x="{px + wo*s + 6}" y="{py + 12}">← перед (фасад)</text>')
     a(f'<text x="{px + wo*s + 6}" y="{py + L*s}">← зад</text>')
     a(f'<text x="{px + wo*s/2}" y="{py + L*s + 16}" text-anchor="middle">{_n(wo)} × {L}</text>')

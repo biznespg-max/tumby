@@ -18,7 +18,7 @@ front_rail_h: 80
 rear_top_rail_h: 120
 rear_bottom_rail: false   # 13.12.2026: K5 прибрано — тумба вішається над зливом і кранами, царга заважає
 rear_bottom_rail_h: 0
-bottom_short: 218         # 13.12.2026: дно 200 від переду; злив SLIT на 263 від переду корпусу, сифон за дном
+bottom_short: 150         # 13.12.2026: дно коротше на 150 ззаду — місце під злив і підводку
 bottom_material: box      # 13.12.2026: дно не фарбуємо — ДСП 7045 Шампань 16, як короб
 bottom_band: B2
 rear_top_rail_material: box   # 13.12.2026: K4 не фарбуємо — ДСП Шампань, як дно
@@ -42,9 +42,10 @@ runner_max_width: 1000
 runner_two_l_rule: false
 runner_extra: ""
 drawer_len: 250
-siphon_cut_len: 60        # 13.12.2026 по заміру: злив на 263 від переду, короб 250 — вирізаємо ззаду 100×60 R50 під трубу/сифон
+siphon_cut_len: 60        # 13.12.2026: злив на 263 від переду, короб 250 — труба Ø40 заходить у короб на ~7 мм; мінімальний виріз ззаду 100×60 R50
 siphon_limiter_w: 100
 siphon_limiter: false     # Mesan L245 у короб 250 не влазить
+# siphon_cut: false — варіант без вирізу (якщо замір покаже, що випуск зливу вище короба)
 drawer_inner_deduct: 49
 rear_bottom_rail_lift: 50
 drawer_bottom_recess: 13

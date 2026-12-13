@@ -206,37 +206,60 @@ def build(c):
     # фрезеруется в ViyarPro («Виріз за шаблоном»); в задней стенке - щель на всю высоту,
     # поэтому задняя стенка из двух половинок V3Л/V3П (каждая >= 200 мм - ViyarPro сверлит от 200).
     ht = c["drawer_top_box_h"]
-    min_drill = c.get("min_drill_len", 200)
-    lim_w, lim_l, lim_r = c.get("siphon_limiter_w", 160), c.get("siphon_cut_len", 250), c.get("siphon_limiter_w", 160) / 2
-    slot = min(lim_w, wi - 2 * min_drill)                 # щель в задней стенке
-    if slot < 90:
-        raise ValueError(f"Щель под трубу сифона {slot} мм - слишком узкая (короб {wi} мм)")
-    bw = (wi - slot) / 2                                  # половинка задней стенки
-    wd = L - 2 * t                                        # дно между передней и задней стенками
-    zs = [60, L / 2, L - 60]                              # стыки дна с боковинами (z от переда короба)
-    ys, holes = box_side_holes(ht, zs)
-    parts.append(Part("V1", "Боковина ящика", "Верхний ящик (под сифон)", L, ht, t, 2, edges_box, holes,
-                      "x - от переднего торца короба."))
-    parts.append(Part("V2", "Передняя стенка ящика", "Верхний ящик (под сифон)", wi, ht, t, 1, edges_box,
-                      [edge("left", y) for y in ys] + [edge("right", y) for y in ys],
-                      "К ней изнутри крепится фасад."))
-    parts.append(Part("V3Л", "Задняя стенка (левая половинка)", "Верхний ящик (под сифон)", bw, ht, t, 1, edges_box,
-                      [edge("left", y) for y in ys] + [face(bw / 2, yb)],
-                      f"Между левой боковиной и щелью {slot:g} мм под трубу сифона. Отверстия под крючки направляющих - по шаблону."))
-    parts.append(Part("V3П", "Задняя стенка (правая половинка)", "Верхний ящик (под сифон)", bw, ht, t, 1, edges_box,
-                      [edge("right", y) for y in ys] + [face(bw / 2, yb)],
-                      f"Между щелью {slot:g} мм и правой боковиной. Отверстия под крючки направляющих - по шаблону."))
-    back = (L - t)                                        # z задней грани дна
-    parts.append(Part("V4", "Дно ящика с вырезом под сифон", "Верхний ящик (под сифон)", wi, wd, t, 1, _all_edges("B08"),
-                      [edge("left", back - z) for z in zs] + [edge("right", back - z) for z in zs]
-                      + [edge("bottom", bw / 2), edge("bottom", wi - bw / 2)],
-                      f"Нижний торец (y=0) - ЗАДНИЙ. ВЫРЕЗ (фрезеровать в ViyarPro): от заднего торца по центру, "
-                      f"ширина {lim_w:g}, глубина {lim_l:g} мм, передний край - полукруг R{lim_r:g} "
-                      f"(центр дуги {lim_l - lim_r:g} мм от заднего торца)."
-                      + (" Под ограничитель сифона Mesan W160 R80." if c.get("siphon_limiter", True) else " Торцы выреза - кромка B08, без ограничителя.")))
+    if not c.get("siphon_cut", True):
+        # без вирізу під сифон (плоский сифон проходить за/над коробом): звичайний короб
+        wd = L - 2 * t
+        zs = [60, L / 2, L - 60]
+        ys, holes = box_side_holes(ht, zs)
+        parts.append(Part("V1", "Боковина ящика", "Верхний ящик", L, ht, t, 2, edges_box, holes,
+                          "x - от переднего торца короба."))
+        parts.append(Part("V2", "Передняя стенка ящика", "Верхний ящик", wi, ht, t, 1, edges_box,
+                          [edge("left", y) for y in ys] + [edge("right", y) for y in ys]
+                          + [face(x, yb) for x in front_bottom_conf],
+                          "К ней изнутри крепится фасад."))
+        parts.append(Part("V3", "Задняя стенка ящика", "Верхний ящик", wi, ht, t, 1, edges_box,
+                          [edge("left", y) for y in ys] + [edge("right", y) for y in ys],
+                          "Без вирізу під сифон. Отверстия под крючки направляющих - по шаблону."))
+        parts.append(Part("V4", "Дно ящика", "Верхний ящик", wi, wd, t, 1, _all_edges("B08"),
+                          [edge("left", z - t) for z in zs] + [edge("right", z - t) for z in zs]
+                          + [edge("bottom", x) for x in front_bottom_conf],
+                          "Нижний торец - передний. Без вырезу під сифон."))
+        lim_l, uw_cut = 0, 0
+        back = L - t
+        bw = wi
+    else:
+        min_drill = c.get("min_drill_len", 200)
+        lim_w, lim_l, lim_r = c.get("siphon_limiter_w", 160), c.get("siphon_cut_len", 250), c.get("siphon_limiter_w", 160) / 2
+        slot = min(lim_w, wi - 2 * min_drill)                 # щель в задней стенке
+        if slot < 90:
+            raise ValueError(f"Щель под трубу сифона {slot} мм - слишком узкая (короб {wi} мм)")
+        bw = (wi - slot) / 2                                  # половинка задней стенки
+        wd = L - 2 * t                                        # дно между передней и задней стенками
+        zs = [60, L / 2, L - 60]                              # стыки дна с боковинами (z от переда короба)
+        ys, holes = box_side_holes(ht, zs)
+        parts.append(Part("V1", "Боковина ящика", "Верхний ящик (под сифон)", L, ht, t, 2, edges_box, holes,
+                          "x - от переднего торца короба."))
+        parts.append(Part("V2", "Передняя стенка ящика", "Верхний ящик (под сифон)", wi, ht, t, 1, edges_box,
+                          [edge("left", y) for y in ys] + [edge("right", y) for y in ys],
+                          "К ней изнутри крепится фасад."))
+        parts.append(Part("V3Л", "Задняя стенка (левая половинка)", "Верхний ящик (под сифон)", bw, ht, t, 1, edges_box,
+                          [edge("left", y) for y in ys] + [face(bw / 2, yb)],
+                          f"Между левой боковиной и щелью {slot:g} мм под трубу сифона. Отверстия под крючки направляющих - по шаблону."))
+        parts.append(Part("V3П", "Задняя стенка (правая половинка)", "Верхний ящик (под сифон)", bw, ht, t, 1, edges_box,
+                          [edge("right", y) for y in ys] + [face(bw / 2, yb)],
+                          f"Между щелью {slot:g} мм и правой боковиной. Отверстия под крючки направляющих - по шаблону."))
+        back = (L - t)                                        # z задней грани дна
+        parts.append(Part("V4", "Дно ящика с вырезом под сифон", "Верхний ящик (под сифон)", wi, wd, t, 1, _all_edges("B08"),
+                          [edge("left", back - z) for z in zs] + [edge("right", back - z) for z in zs]
+                          + [edge("bottom", bw / 2), edge("bottom", wi - bw / 2)],
+                          f"Нижний торец (y=0) - ЗАДНИЙ. ВЫРЕЗ (фрезеровать в ViyarPro): от заднего торца по центру, "
+                          f"ширина {lim_w:g}, глубина {lim_l:g} мм, передний край - полукруг R{lim_r:g} "
+                          f"(центр дуги {lim_l - lim_r:g} мм от заднего торца)."
+                          + (" Под ограничитель сифона Mesan W160 R80." if c.get("siphon_limiter", True) else " Торцы выреза - кромка B08, без ограничителя.")))
+
     zf = back - lim_l                                     # передний край выреза от переда короба
     wing_w = bw
-    uw = lim_w
+    uw = lim_w if c.get("siphon_cut", True) else 0
 
     # ------------------------------------------------------------------ фасады (МДФ)
     inset = bool(c.get("facade_inset"))
