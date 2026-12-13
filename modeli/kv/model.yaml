@@ -13,7 +13,7 @@ height: 400
 floor: false
 single_drawer: true
 t: 16
-t_box: 18
+t_box: 16          # 13.12.2026: короб ящика ДСП 16 мм (було 18)
 front_rail_h: 80
 rear_top_rail_h: 120
 rear_bottom_rail_h: 100
@@ -54,10 +54,10 @@ sheets:
     width: 2070
     thickness: 16
   box:
-    name: "ДСП лам. Kronospan 8100 SM Білий Перл 2800х2070х18 мм, звичайне (не вологостійке) (код ВіЯр 27333)"
+    name: "ДСП лам. Kronospan 8100 SM Білий Перл 2800х2070х16 мм, звичайне (не вологостійке) (код ВіЯр уточнити; 18 мм = 27333)"
     length: 2800
     width: 2070
-    thickness: 18
+    thickness: 16
 bands:
   B2:  {name: "Кромка ABS REHAU 77039 Білий платиновий SM 23x0,8 мм (ВіЯр 12183, верхні торці), клей стандарт", thickness: 0.8, width: 23}
   B08: {name: "Кромка ABS REHAU 77039 Білий платиновий SM 22x0,4 мм (ВіЯр 93203, приховані торці), клей стандарт", thickness: 0.4, width: 22}
