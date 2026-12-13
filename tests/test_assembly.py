@@ -106,6 +106,10 @@ def test_fits_sink_and_runners(prod):
     import math
     if not c.get("siphon_cut", True):
         zd = c["drain_from_front"] - geo["front_offset"]
+        od = sk.get("outlet_drop")
+        if od is not None:   # випуск зливу лише трохи нижче умивальника: плоский сифон проходить над коробом
+            assert top_box_top + 100 <= c["height"] - od, f"над коробом мало місця під сифон: {c['height'] - od - top_box_top} мм"
+            return
         assert zd - 20 >= c["drawer_len"] + 5, f"без вырезу труба зливу (Ø40, вісь {zd}) зачіпає короб {c['drawer_len']}"
         return
     r = geo["u_width"] / 2

@@ -42,10 +42,8 @@ runner_max_width: 1000
 runner_two_l_rule: false
 runner_extra: ""
 drawer_len: 250
-siphon_cut_len: 60        # 13.12.2026: злив на 263 від переду, короб 250 — труба Ø40 заходить у короб на ~7 мм; мінімальний виріз ззаду 100×60 R50
-siphon_limiter_w: 100
-siphon_limiter: false     # Mesan L245 у короб 250 не влазить
-# siphon_cut: false — варіант без вирізу (якщо замір покаже, що випуск зливу вище короба)
+siphon_cut: false         # 13.12.2026: випуск SLIT лише ~10 мм нижче умивальника — плоский сифон над коробом, вирізу немає
+siphon_limiter: false
 drawer_inner_deduct: 49
 rear_bottom_rail_lift: 50
 drawer_bottom_recess: 13

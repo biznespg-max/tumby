@@ -41,7 +41,7 @@ def product_config(model_key, sink_key, size, override=None):
         "key": sink_key, "brand": s["brand"], "series": s["series"], "size": size,
         "width": sz["width"], "depth": s["depth"], "height": s["height"],
         "bowl_width": sz.get("bowl_width"), "bowl_depth": s["bowl_depth"], "bowl_drop": s["bowl_drop"],
-        "ean": sz.get("ean", ""),
+        "ean": sz.get("ean", ""), "outlet_drop": s.get("outlet_drop"),
     }
     c["width"] = sz["width"] + m["width_from_sink"]
     # накладные фасады стоят перед корпусом, вкладные - внутри, вровень с торцами боковин
