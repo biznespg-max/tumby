@@ -26,7 +26,7 @@ rear_top_rail_band: B2
 
 facade_t: 22
 facade_style: "фарбований МДФ ViyarFronts, фрезерування «Кейв 28» (вертикальні смуги, крок 28), 22 мм, мат; мін. 70×260"
-facade_color: "золото RAL 1036 «перламутрове золото» (металік — уточнити у ViyarFronts наявність), корпус у тон"
+facade_color: "RAL 1024 Soft touch (3% Gloss, ВіЯр 00022), корпус у тон (13.12.2026; RAL 1036 металік — без фрезерування Кейв)"
 facade_side_gap: 2
 facade_top_gap: 2
 facade_mid_gap: 3
