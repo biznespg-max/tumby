@@ -77,8 +77,9 @@ def build(c):
 
     # ------------------------------------------------------------------ корпус
     f0 = c["facade_t"] if c.get("facade_inset") else 0   # вкладные фасады: дно и царга K3 отступают на толщину фасада
-    Db = D - f0                                # глубина дна
-    bottom_conf = [f0 + 50, f0 + Db / 2, D - 50]   # по глубине боковины, от её переднего торца
+    bshort = c.get("bottom_short", 0)          # дно короче корпуса сзади (место под слив/подводку)
+    Db = D - f0 - bshort                       # глубина дна
+    bottom_conf = [f0 + 50, f0 + Db / 2, f0 + Db - 50]   # по глубине боковины, от её переднего торца
     f0s = bool(c.get("f0_structural") and c.get("facade_panel_h"))   # царга-фасад F0 сама связывает боковины (как у Mirater «Естель»), K3 нет
     rail_f = c["front_rail_h"]
     rail_f_y0 = H - rail_f                     # низ передней верхней царги
@@ -86,7 +87,8 @@ def build(c):
     rt_h = c["rear_top_rail_h"]
     rt_y0 = H - rt_h                           # низ задней верхней царги
     rt_conf = [30, rt_h - 30]
-    rb_h = c["rear_bottom_rail_h"]
+    has_rb = c.get("rear_bottom_rail", True)   # False - без задней нижней царги K5 (подвесная, сзади слив/краны)
+    rb_h = c.get("rear_bottom_rail_h", 0)
     rb_conf = [27, rb_h - 23]
     rb_lift = c.get("rear_bottom_rail_lift", 0)  # K5 поднята над дном: под ней проходят направляющие
     min_depth = c.get("runner_min_depth")
@@ -104,7 +106,7 @@ def build(c):
         [face(z, half) for z in bottom_conf]
         + ([] if f0s else [face(f0 + half, rail_f_y0 + y) for y in front_rail_conf])
         + [face(rear_x, rt_y0 + y) for y in rt_conf]
-        + [face(rear_x, t + rb_lift + y) for y in rb_conf]
+        + ([face(rear_x, t + rb_lift + y) for y in rb_conf] if has_rb else [])
     )
     mr = c.get("mid_rail")          # средняя царга K3 лёжа между ящиками: {"y": низ, "depth": глубина}
     if mr:
@@ -130,9 +132,10 @@ def build(c):
     parts.append(Part("K2", "Дно", "Корпус", iw, Db, tb, 1, be,
                       [edge("left", z - f0) for z in bottom_conf]
                       + [edge("right", z - f0) for z in bottom_conf]
-                      + ([] if rb_lift else [face(x, Db - half) for x in rail_bottom_x]),
+                      + ([] if (rb_lift or not has_rb or bshort) else [face(x, Db - half) for x in rail_bottom_x]),
                       "Нижний торец (y=0) - передний."
                       + (f" Отступает от переднего края боковин на {f0} мм (за фасадом)." if f0 else "")
+                      + (f" Короче боковин на {bshort} мм сзади - там место под слив и подводку." if bshort else "")
                       + (" Лицом (декор) вниз." if c.get("one_sided") and bm == "corpus" else ""), bm))
 
     if mr:
@@ -151,7 +154,8 @@ def build(c):
                       [edge("left", y) for y in rt_conf] + [edge("right", y) for y in rt_conf],
                       "Стоит вертикально заподлицо с задним краем. Через неё тумба крепится к стене.", "corpus"))
 
-    parts.append(Part("K5", "Царга задняя нижняя", "Корпус", iw, rb_h, t, 1, dict(ce),
+    if has_rb:
+      parts.append(Part("K5", "Царга задняя нижняя", "Корпус", iw, rb_h, t, 1, dict(ce),
                       [edge("left", y) for y in rb_conf] + [edge("right", y) for y in rb_conf]
                       + ([] if rb_lift else [edge("bottom", x) for x in rail_bottom_x]),
                       (f"Стоит вертикально заподлицо с задним краем, поднята на {rb_lift} мм над дном "

@@ -82,8 +82,7 @@ def placements(c, geo):
     corpus = sides + front + [
         ("K2", (t, 0, f0), X, Z, Y),
         ("K4", (t, H - c["rear_top_rail_h"], D - t), X, Y, Z),
-        ("K5", (t, t + c.get("rear_bottom_rail_lift", 0), D - t), X, Y, Z),
-    ]
+    ] + ([("K5", (t, t + c.get("rear_bottom_rail_lift", 0), D - t), X, Y, Z)] if c.get("rear_bottom_rail", True) else [])
     t = tb
     uf_w = geo.get("u_width", c["u_width"]) + 2 * t
     uf_x0 = (wi - uf_w) / 2

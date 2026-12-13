@@ -16,7 +16,11 @@ t: 16
 t_box: 16          # 13.12.2026: короб ящика ДСП 16 мм (було 18)
 front_rail_h: 80
 rear_top_rail_h: 120
-rear_bottom_rail_h: 100
+rear_bottom_rail: false   # 13.12.2026: K5 прибрано — тумба вішається над зливом і кранами, царга заважає
+rear_bottom_rail_h: 0
+bottom_short: 150         # 13.12.2026: дно коротше на 150 ззаду — місце під злив і підводку
+bottom_material: box      # 13.12.2026: дно не фарбуємо — ДСП 7045 Шампань 16, як короб
+bottom_band: B2
 
 facade_t: 22
 facade_style: "фарбований МДФ ViyarFronts, фрезерування «Кейв 28» (вертикальні смуги, крок 28), 22 мм, мат; мін. 70×260"
@@ -28,14 +32,15 @@ facade_bottom_gap: 1
 handles: "Blum TIP-ON для ящика (без ручки — смуги Кейв) або ручка за вибором"
 
 drawer_top_box_h: 200
-runner_name: "Направляючі прихованого монтажу Häfele Matrix Runner UM A30, повний висув, з доводчиком і кліпсами 3D, 30 кг, NL=400 мм (арт. Häfele 433.03.284)"
-runner_code: "Häfele 433.03.284 (код ВіЯр уточнити)"
-runner_nl: 400
-runner_min_depth: 418
+runner_name: "Направляючі прихованого монтажу Häfele Matrix Runner UM A30, повний висув, з доводчиком і кліпсами 3D, 30 кг, NL=250 мм (арт. уточнити)"
+runner_code: "Häfele Matrix Runner UM NL250 (код ВіЯр уточнити)"
+runner_nl: 250            # 13.12.2026: ящик коротше на 150 (було 400)
+runner_min_depth: 268
 runner_max_width: 1000
 runner_two_l_rule: false
 runner_extra: ""
-drawer_len: 400
+drawer_len: 250
+siphon_cut_len: 100       # передній край вирізу там же, де був (134 від переду короба); остаточно — після заміру зливу SLIT
 drawer_inner_deduct: 49
 rear_bottom_rail_lift: 50
 drawer_bottom_recess: 13
