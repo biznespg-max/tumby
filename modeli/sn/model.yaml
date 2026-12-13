@@ -1,0 +1,70 @@
+# SN — тумба «Сансет» під Adamant Vision 60 (13.12.2026): як KV-S80 (Кейв під SLIT 80), але під Vision 60 і фасад «Сансет 20».
+# Підвісна, 1 ящик, без задньої нижньої царги, дно коротше на 150, дно/задня царга/короб — ДСП 7045 Шампань 16.
+code: SN
+title: "Тумба підвісна «Сансет» {size}0 — 1 ящик — під {brand} {series} {size}"
+izdeliya:
+  - umyvalnik: adamant-vision
+    sizes: [60]
+
+width_from_sink: -15      # правило власника 06.12.2026: умивальник звисає з боків ≈5 мм+ (Cers 595 -> по 5, Quanto/Flat 600 -> по 7,5)
+depth_from_sink: -10      # правило власника 06.12.2026: умивальник звисає над фасадом ≈10 мм (тумба з фасадом = умивальник - 10)
+height: 400
+floor: false
+single_drawer: true
+t: 16
+t_box: 16          # 13.12.2026: короб ящика ДСП 16 мм (було 18)
+front_rail_h: 80
+rear_top_rail_h: 120
+rear_bottom_rail: false   # 13.12.2026: K5 прибрано — тумба вішається над зливом і кранами, царга заважає
+rear_bottom_rail_h: 0
+bottom_short: 150         # 13.12.2026: дно коротше на 150 ззаду — місце під злив і підводку
+bottom_material: box      # 13.12.2026: дно не фарбуємо — ДСП 7045 Шампань 16, як короб
+bottom_band: B2
+rear_top_rail_material: box   # 13.12.2026: K4 не фарбуємо — ДСП Шампань, як дно
+rear_top_rail_band: B2
+
+facade_t: 22
+facade_style: "фарбований МДФ ViyarFronts, фрезерування «Сансет 20» (вертикальні смуги, крок 20), 22 мм"
+facade_color: "RAL 1024 Soft touch (3% Gloss, ВіЯр 00022), корпус у тон — як KV-S80"
+facade_side_gap: 2
+facade_top_gap: 2
+facade_mid_gap: 3
+facade_bottom_gap: 1
+handles: "Blum TIP-ON для ящика (без ручки — смуги Сансет) або ручка за вибором"
+
+drawer_top_box_h: 200
+runner_name: "Направляючі прихованого монтажу Häfele Matrix Runner UM A30, повний висув, з доводчиком і кліпсами 3D, 30 кг, NL=250 мм (арт. уточнити)"
+runner_code: "Häfele Matrix Runner UM NL250 (код ВіЯр уточнити)"
+runner_nl: 250            # 13.12.2026: ящик коротше на 150 (було 400)
+runner_min_depth: 268
+runner_max_width: 1000
+runner_two_l_rule: false
+runner_extra: ""
+drawer_len: 250
+siphon_cut: false         # 13.12.2026: випуск SLIT лише ~10 мм нижче умивальника — плоский сифон над коробом, вирізу немає
+siphon_limiter: false
+drawer_inner_deduct: 49
+rear_bottom_rail_lift: 50
+drawer_bottom_recess: 13
+siphon_clearance: 50
+u_width: 200
+
+joint: minifix
+conf_face_d: 7
+conf_edge_d: 5
+conf_edge_depth: 35
+
+sheets:
+  corpus:
+    name: "МДФ-плита шліфована вологостійка Коростень 2800х2070х16 мм (код 55816)"
+    length: 2800
+    width: 2070
+    thickness: 16
+  box:
+    name: "ДСП Kronospan 7045 SU Шампань/Сатин 2800x2070x16 мм (код ВіЯр 31930; у тон золотому корпусу; запасний — 5981 BS Кашемір 16, код 156363)"
+    length: 2800
+    width: 2070
+    thickness: 16
+bands:
+  B2:  {name: "94564 Крайка ABS Шампань 23х0,8мм REHAU, код 87208 (верхні торці коробів), клей стандарт", thickness: 0.8, width: 23}
+  B08: {name: "94564 Крайка ABS Шампань 23х0,8мм REHAU, код 87208 (приховані торці коробів), клей стандарт", thickness: 0.8, width: 23}
