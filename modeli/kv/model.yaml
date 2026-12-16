@@ -13,14 +13,14 @@ height: 400
 floor: false
 single_drawer: true
 t: 16
-t_box: 16          # 13.12.2026: короб ящика ДСП 16 мм (було 18)
+t_box: 18          # 16.12.2026: ДСП 7045 Шампань 18 (31583) — 16 мм (31930) немає в наявності; 13.12 було 16
 front_rail_h: 80
 rear_top_rail_h: 120
 rear_bottom_rail: false   # 13.12.2026: K5 прибрано — тумба вішається над зливом і кранами, царга заважає
 rear_bottom_rail_h: 0
 bottom_short: 150         # 13.12.2026: дно коротше на 150 ззаду — місце під злив і підводку
 bottom_material: box      # 13.12.2026: дно не фарбуємо — ДСП 7045 Шампань 16, як короб
-bottom_band: B2
+bottom_band: BP          # 16.12.2026: ПУР лише на дні (волога знизу), короб і K4 — клей стандарт
 rear_top_rail_material: box   # 13.12.2026: K4 не фарбуємо — ДСП Шампань, як дно
 rear_top_rail_band: B2
 
@@ -44,7 +44,7 @@ runner_extra: ""
 drawer_len: 250
 siphon_cut: false         # 13.12.2026: випуск SLIT лише ~10 мм нижче умивальника — плоский сифон над коробом, вирізу немає
 siphon_limiter: false
-drawer_inner_deduct: 49
+drawer_inner_deduct: 53     # 16.12.2026: боковини короба 18 (було 16) — зовнішня ширина короба та сама, як під Matrix з 16 мм
 rear_bottom_rail_lift: 50
 drawer_bottom_recess: 13
 siphon_clearance: 50
@@ -62,10 +62,11 @@ sheets:
     width: 2070
     thickness: 16
   box:
-    name: "ДСП Kronospan 7045 SU Шампань/Сатин 2800x2070x16 мм (код ВіЯр 31930; у тон золотому корпусу; запасний — 5981 BS Кашемір 16, код 156363)"
+    name: "ДСП Kronospan 7045 SU Шампань/Сатин 2800x2070x18 мм (код ВіЯр 31583; в наявності, чистий розмір; 16 мм 31930 — «скоро у продажу»)"
     length: 2800
     width: 2070
-    thickness: 16
+    thickness: 18
 bands:
   B2:  {name: "94564 Крайка ABS Шампань 23х0,8мм REHAU, код 87208 (верхні торці коробів), клей стандарт", thickness: 0.8, width: 23}
+  BP:  {name: "94564 Крайка ABS Шампань 23х0,8мм REHAU, код 87208 (дно K2), клей ПУР", thickness: 0.8, width: 23}
   B08: {name: "94564 Крайка ABS Шампань 23х0,8мм REHAU, код 87208 (приховані торці коробів), клей стандарт", thickness: 0.8, width: 23}

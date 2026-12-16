@@ -81,7 +81,7 @@ def placements(c, geo):
         front = front + [("K3", (t, c["mid_rail"]["y"], f0), X, Z, Y)]   # лежит, как дно
     corpus = sides + front + [
         ("K2", (t, 0, f0), X, Z, Y),
-        ("K4", (t, H - c["rear_top_rail_h"], D - t), X, Y, Z),
+        ("K4", (t, H - c["rear_top_rail_h"], D - c.get("sheets", {}).get(c.get("rear_top_rail_material", "corpus"), {}).get("thickness", t)), X, Y, Z),
     ] + ([("K5", (t, t + c.get("rear_bottom_rail_lift", 0), D - t), X, Y, Z)] if c.get("rear_bottom_rail", True) else [])
     t = tb
     uf_w = geo.get("u_width", c["u_width"]) + 2 * t

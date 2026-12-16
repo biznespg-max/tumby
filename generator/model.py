@@ -96,16 +96,19 @@ def build(c):
         free = D - f0 - (0 if rb_lift else t)
         if free < min_depth:
             raise ValueError(f"Глубина под направляющие {free} мм < {min_depth} мм (мин. по направляющим)")
+    _bt = c.get("sheets", {}).get(c.get("bottom_material", "corpus"), {}).get("thickness", t)   # дно з іншого листа
+    _k4t = c.get("sheets", {}).get(c.get("rear_top_rail_material", "corpus"), {}).get("thickness", t)
     rear_x = D - half                          # ось задних царг на боковине
+    rear_x4 = D - _k4t / 2                     # ось задней верхней царги (может быть толще корпуса)
     rail_bottom_x = [100, iw / 2, iw - 100]    # конфирматы дно -> задняя нижняя царга
 
     ph0 = c.get("facade_panel_h", 0)
     f0_y0 = H - c["facade_top_gap"] - ph0                 # низ царги-фасада F0
     f0_conf = [25, ph0 - 25]
     side_holes = (
-        [face(z, half) for z in bottom_conf]
+        [face(z, _bt / 2) for z in bottom_conf]
         + ([] if f0s else [face(f0 + half, rail_f_y0 + y) for y in front_rail_conf])
-        + [face(rear_x, rt_y0 + y) for y in rt_conf]
+        + [face(rear_x4, rt_y0 + y) for y in rt_conf]
         + ([face(rear_x, t + rb_lift + y) for y in rb_conf] if has_rb else [])
     )
     mr = c.get("mid_rail")          # средняя царга K3 лёжа между ящиками: {"y": низ, "depth": глубина}
